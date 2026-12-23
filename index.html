@@ -3,7 +3,7 @@
 
 <head>
 <meta charset='UTF-8'/>
-<meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+<meta content='width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'/>
 <meta content='#0a1030' name='theme-color'/>
 <title>FIGHT FOR SNLCians | Surendranath Law College</title>
 <link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap' rel='stylesheet'/>
@@ -184,6 +184,20 @@ select option{background:#0f1a47;color:#fff}
  .row2{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* NO ZOOM / NO COPY / NO SAVE */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select{-webkit-user-select:text;user-select:text}
+.login-card input,.login-card select{font-size:16px}
+img,svg,a{-webkit-user-drag:none}
+
+/* SMOOTH BUTTONS */
+a,button,summary,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.login-card button,.account .logout,.cta,.whatsapp a,.download-list a,.semester summary{transition:transform .2s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease,opacity .2s ease}
+.login-card button:not(.eye):active,.account .logout:active,.cta:active,.whatsapp a:active,.download-list a:active{transform:scale(.96)}
+.semester summary:active{transform:scale(.985)}
+.login-card .pw button.eye:active{opacity:.6}
 
 </style>
 </head>
@@ -376,6 +390,19 @@ for(var i=0;i<SEMS.length;i++){
   host.appendChild(d);
 }
 
+/* ---------- BLOCK ZOOM, COPY, SAVE ---------- */
+function stop(e){e.preventDefault();}
+function inField(t){return t&&t.closest&&t.closest('input,select');}
+['gesturestart','gesturechange','gestureend','dragstart'].forEach(function(n){document.addEventListener(n,stop,{passive:false});});
+['copy','cut','contextmenu','selectstart'].forEach(function(n){document.addEventListener(n,function(e){if(!inField(e.target)){e.preventDefault();}});});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1){e.preventDefault();}},{passive:false});
+document.addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();}},{passive:false});
+document.addEventListener('keydown',function(e){
+  if(!(e.ctrlKey||e.metaKey)){return;}
+  var k=e.key.toLowerCase();
+  if(['+','-','=','0','s','u','p'].indexOf(k)>-1||((k==='c'||k==='x'||k==='a')&&!inField(e.target))){e.preventDefault();}
+});
+
 var eyes=document.querySelectorAll('.eye');
 for(var j=0;j<eyes.length;j++){eyes[j].addEventListener('click',function(){
   var inp=this.parentNode.querySelector('input');var show=inp.type==='password';
@@ -393,15 +420,20 @@ import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmai
 import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 var firebaseConfig={
-  apiKey:'AIzaSyCrc8JhKk8tYvXC36bWwnzOqFd8ATCHLJg',
-  authDomain:'fight-for-snlcians.firebaseapp.com',
-  projectId:'fight-for-snlcians',
-  storageBucket:'fight-for-snlcians.firebasestorage.app',
-  messagingSenderId:'964979300543',
-  appId:'1:964979300543:web:181de745ff1e6e90a10e0a'
+  apiKey:'AIzaSyCdXpZXxq3s0qOMJp_aV8fcCMEjCOb79EQ',
+  authDomain:'fight-for-eb493.firebaseapp.com',
+  projectId:'fight-for-eb493',
+  storageBucket:'fight-for-eb493.firebasestorage.app',
+  messagingSenderId:'210915486923',
+  appId:'1:210915486923:web:b652e7eba9e97dec36bf4e',
+  measurementId:'G-X9939KXEGR'
 };
 
 var app=initializeApp(firebaseConfig);
+/* Analytics is loaded separately so that an ad blocker cannot break login */
+import('https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js').then(function(m){
+  return m.isSupported().then(function(ok){if(ok){m.getAnalytics(app);}});
+}).catch(function(){});
 var auth=getAuth(app);
 var db=getFirestore(app);
 var body=document.body;
