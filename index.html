@@ -577,6 +577,19 @@ body i.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-style:normal
 .join:active{transform:scale(.98)}
 .cts{grid-template-columns:1fr}
 @media(min-width:900px){.join{margin:16px 0 0}.cts{grid-template-columns:1fr 1fr}}
+
+#del-open,#pf-del,#pf-del.show{display:none!important}
+.join{margin-top:6px}
+.made{margin:22px 16px 0;padding:16px 0 4px;border-top:1px solid #d5d0c0;text-align:center;font-size:12.5px;color:#5d6580}
+.made b{color:#0a1a3f}
+#v-home{padding-bottom:20px}.hm .cts{padding-bottom:16px}
+@media(min-width:900px){.join{margin-top:0}}
+
+#del-open,#pf-del,#pf-info>div:nth-child(n+4){display:none!important}
+#v-home{padding-bottom:0}
+.cts{padding-bottom:0}.join{margin-top:28px}
+.mt{margin:22px 16px 0;padding:16px 0 18px;border-top:1px solid #d5d0c0;text-align:center;font-size:12.5px;font-weight:600;color:#5d6580}
+@media(min-width:900px){.join{margin-top:28px}.mt{margin:22px 0 0}}
 </style>
 </head>
 
@@ -649,11 +662,6 @@ body i.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-style:normal
 <p class='d'>Select your semester in the side panel to get your study materials.</p>
 <button type='button' class='m' onclick='menu(true)'>Open side panel</button></div>
 
-<a class='join' href='https://chat.whatsapp.com/IJzNTFSaSHAHOjfRZpsN6v?s=cl&amp;p=a&amp;iam=2' target='_blank' rel='noopener'>
-<i class='fa-brands fa-whatsapp' aria-hidden='true'></i>
-<h3>Join our WhatsApp community</h3>
-<p>Get new notes and updates, and stay connected with fellow SNLCians.</p>
-<span>Join the group</span></a>
 <h2 class='hm-h'><span>About</span></h2>
 <p class='hm-about'><b><i>Fight for SNLCians</i></b> is a student-led initiative, founded by Jishnu Das, Rakesh Karmakar, Shahan Sajjad, and Soumojit Mitra. Our mission is to support B.A. LL.B. students by providing study notes, previous years question papers, syllabus, and academic resources, making quality education accessible to everyone.</p>
 <h2 class='hm-h'><span>Contact us</span></h2>
@@ -661,6 +669,14 @@ body i.fa-brands{font-family:'Font Awesome 6 Brands'!important;font-style:normal
 <a class='ct' href='tel:+918637894005'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></svg><span><b>Call us</b><small>8637894005</small></span></a>
 <a class='ct' href='https://wa.me/918637894005' target='_blank' rel='noopener'><i class='fa-brands fa-whatsapp' aria-hidden='true'></i><span><b>Message on WhatsApp</b><small>8637894005</small></span></a>
 </div>
+
+
+<a class='join' href='https://chat.whatsapp.com/IJzNTFSaSHAHOjfRZpsN6v?s=cl&amp;p=a&amp;iam=2' target='_blank' rel='noopener'>
+<i class='fa-brands fa-whatsapp' aria-hidden='true'></i>
+<h3>Join our WhatsApp community</h3>
+<p>Get new notes and updates, and stay connected with fellow SNLCians.</p>
+<span>Join the group</span></a>
+<p class='mt'>Website maintained by - Jishnu Das</p>
 </div>
 <div id='v-sem' hidden><div id='semesters'></div></div>
 <div class='hm-strip'></div>
@@ -832,8 +848,7 @@ var anim=null;
 function openProfile(){
   var P=window.PROF||{},d=saved();applyProfile();
   $q('pf-nm').value=d.name||P.name||$q('who').textContent;
-  var last=P.lastLogin?new Date(P.lastLogin):null;
-  $q('pf-info').innerHTML=[['Email',P.email],['College',P.college],['Semester',P.semester],['Last login',last&&!isNaN(last)?last.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):P.lastLogin]].map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+esc(r[1]||'Not available')+"</dd></div>";}).join('');
+  $q('pf-info').innerHTML=[['Email',P.email],['College',P.college],['Semester',P.semester]].map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+esc(r[1]||'Not available')+"</dd></div>";}).join('');
   note('pf-msg','');note('pw-msg','');note('del-msg','');
   $q('pf').classList.add('open');
   if(!anim&&window.lottie){anim=lottie.loadAnimation({container:$q('pf-tgs'),renderer:'svg',loop:true,autoplay:true,animationData:TGS});}
