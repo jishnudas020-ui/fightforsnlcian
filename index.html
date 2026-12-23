@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+<meta content='#0a1030' name='theme-color'/>
+<title>FIGHT FOR SNLCians | Surendranath Law College</title>
+<link href='https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap' rel='stylesheet'/>
+
+<style>
+
+:root{
+  --navy:#0a1030;--navy-2:#0f1a47;--navy-3:#16235e;--card:#0f1946;
+  --gold:#f6b91a;--gold-2:#ffd35c;--ink:#ffffff;--muted:#a9b1d6;
+  --line:rgba(255,255,255,.12);--glow:rgba(246,185,26,.35);
+  interpolate-size:allow-keywords
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--navy);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(700px 480px at 10% 0%,rgba(40,70,200,.35),transparent 65%),
+ radial-gradient(600px 420px at 95% 20%,rgba(246,185,26,.10),transparent 65%),
+ linear-gradient(180deg,#0a1030,#070b22 80%)}
+h1,h2,h3,.brand,.section-title,.semester summary,.login-card h2,footer strong{font-family:'Montserrat','Inter',system-ui,sans-serif}
+
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(8,12,38,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase}
+.brand b{color:var(--gold)}
+.brand svg{width:30px;height:30px;color:var(--gold);flex:none}
+.account{display:flex;align-items:center;gap:12px;min-width:0}
+#who{font-size:13px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+#who:empty{display:none}
+.account .logout{flex:none;margin:0;padding:8px 18px;border:1.5px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.account .logout:hover{background:var(--gold);color:var(--navy)}
+header{display:contents}
+
+/* HERO */
+.header-inner{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,28px) 20px 0}
+.hero{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);
+ background:linear-gradient(105deg,#091034 0%,#0c1850 55%,#14246a 100%);
+ box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.03);
+ display:grid;grid-template-columns:230px 1fr 300px;align-items:center;gap:clamp(16px,3vw,40px);
+ padding:clamp(28px,4vw,48px) clamp(20px,4vw,48px);min-height:340px}
+.hero .stripe{position:absolute;pointer-events:none;background:var(--gold)}
+.hero .stripe.a{left:-40px;bottom:26px;width:340px;height:16px;transform:rotate(11deg);transform-origin:left}
+.hero .stripe.b{right:-60px;bottom:10px;width:420px;height:20px;transform:rotate(-12deg);transform-origin:right}
+.hero .stripe.c{left:-40px;bottom:-4px;width:200px;height:10px;transform:rotate(11deg);opacity:.55}
+.badge{position:relative;z-index:2;width:min(230px,60vw);aspect-ratio:1;margin:0 auto;border-radius:50%;
+ background:radial-gradient(circle at 50% 35%,#16276e,#070d2c 75%);border:5px solid #fff;
+ box-shadow:0 0 0 3px var(--gold),0 0 50px var(--glow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10%}
+.badge svg{width:34%;color:#fff;margin-bottom:2%}
+.badge strong{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(15px,1.9vw,21px);line-height:1;color:#fff;letter-spacing:-.01em;text-transform:uppercase}
+.badge strong em{display:block;font-style:normal;color:var(--gold);font-size:1.25em;margin-top:2px}
+.badge small{margin-top:8px;padding:3px 10px;background:var(--gold);color:var(--navy);font-weight:800;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:3px}
+.badge span{margin-top:6px;font-size:8px;font-weight:700;color:#dfe4ff;letter-spacing:.08em;text-transform:uppercase}
+.hero-copy{position:relative;z-index:2;padding-left:clamp(16px,2.6vw,32px);border-left:3px solid var(--gold)}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+header h1{font-size:clamp(40px,6.2vw,76px);font-weight:900;line-height:.98;letter-spacing:-.03em;text-transform:none}
+header h1 span{display:block;color:var(--gold)}
+.swoosh{display:block;width:min(360px,80%);height:8px;margin:10px 0 14px;color:var(--gold)}
+.tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(20px,2.8vw,30px);color:#fff}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 14px 30px -12px var(--glow);transition:transform .3s,background .2s}
+.cta:hover{background:var(--gold-2);transform:translateY(-2px)}
+.cta:focus-visible,.semester summary:focus-visible,.download-list a:focus-visible,.whatsapp a:focus-visible,.logout:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.hero-building{position:relative;z-index:1;align-self:stretch;margin:calc(clamp(28px,4vw,48px)*-1) calc(clamp(20px,4vw,48px)*-1) calc(clamp(28px,4vw,48px)*-1) 0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);opacity:.95}
+.hero-building svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* INTRO */
+.container{max-width:1120px;margin:0 auto;padding:0 20px 8px;counter-reset:sem}
+.intro{scroll-margin-top:76px;padding:44px 0 24px;text-align:center}
+.intro h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em}
+.intro h2:after{content:"";display:block;width:64px;height:4px;border-radius:4px;background:var(--gold);margin:12px auto 0}
+.intro p{color:var(--muted);margin:14px auto 0;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;list-style:none}
+.legend li{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12.5px;font-weight:600;color:#dfe4ff}
+
+/* SEMESTERS */
+.semester{counter-increment:sem;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;margin-bottom:12px;transition:border-color .3s,box-shadow .3s,background .3s}
+.semester:hover{border-color:rgba(246,185,26,.4)}
+.semester[open]{border-color:var(--gold);background:var(--card);box-shadow:0 20px 50px -24px var(--glow)}
+.semester::details-content{block-size:0;overflow:clip;transition:block-size .5s cubic-bezier(.2,.8,.2,1),content-visibility .5s allow-discrete}
+.semester[open]::details-content{block-size:auto}
+.semester summary{display:flex;align-items:center;gap:16px;padding:16px 20px;font-size:18px;font-weight:800;cursor:pointer;list-style:none;user-select:none;border-radius:22px}
+.semester summary::-webkit-details-marker{display:none}
+.semester summary::before{content:counter(sem);flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--navy-3);color:var(--gold);font-size:18px;font-weight:900;transition:background .3s,color .3s,transform .3s}
+.semester[open] summary::before{background:var(--gold);color:var(--navy);transform:rotate(-6deg)}
+.semester summary .count{margin-left:auto;width:130px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.2}
+.semester summary .count i{display:block;height:5px;margin-top:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.semester summary .count i:before{content:"";display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:9px}
+.semester summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s}
+.semester[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+
+.semester-content{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;grid-auto-flow:column;column-gap:22px;padding:4px 22px 24px}
+.section-title{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:16px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.download-list{display:flex;flex-direction:column;gap:7px;align-content:start}
+.download-list a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid transparent;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.35;transition:background .25s,transform .25s,color .25s}
+.download-list a em{font-style:normal;flex:1;min-width:0}
+.download-list a:hover{background:var(--gold);color:var(--navy);transform:translateX(3px)}
+.download-list a.soon{background:transparent;border:1px dashed rgba(255,255,255,.2);color:#7f89b8;font-weight:500;pointer-events:none}
+.ic,.dl{flex:none;width:18px;height:18px;display:block;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h4'/%3E%3C/svg%3E");color:var(--gold)}
+.dl{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='m7 11 5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E");opacity:.65}
+.download-list a:hover .ic{color:var(--navy)}
+.download-list a.soon .ic{color:#5c668f}
+.download-list a.soon .dl{display:none}
+
+/* WHATSAPP */
+.whatsapp{position:relative;overflow:hidden;margin:36px 0 0;padding:40px 34px;border-radius:26px;background:linear-gradient(120deg,#12226b,#0b1445);border:1px solid var(--line)}
+.whatsapp:after{content:"";position:absolute;right:-50px;bottom:14px;width:320px;height:14px;background:var(--gold);transform:rotate(-12deg)}
+.whatsapp h2{font-size:clamp(24px,4vw,32px);font-weight:900;letter-spacing:-.02em;position:relative}
+.whatsapp p{color:var(--muted);margin:8px 0 22px;max-width:50ch;position:relative}
+.whatsapp a{position:relative;display:inline-block;background:#25D366;color:#04210d;box-shadow:0 10px 24px -10px rgba(37,211,102,.7);padding:13px 26px;text-decoration:none;border-radius:999px;font-weight:800;transition:transform .3s}
+.whatsapp a:hover{transform:translateY(-2px) scale(1.03)}
+
+footer{margin:48px auto 0;padding:32px 20px 44px;font-size:13.5px;color:var(--muted);max-width:1120px;text-align:center;border-top:1px solid var(--line)}
+footer p{margin:4px 0}
+footer strong{color:#fff;font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+footer strong b{color:var(--gold)}
+
+/* LOGIN GATE */
+body.locked header,body.locked .container,body.locked footer{display:none}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+body.locked #login{display:flex}
+body.checking #login{display:none}
+.login-card{width:100%;max-width:440px;border-radius:22px;padding:34px 28px;background:linear-gradient(180deg,#111d55,#0b1342);border:1px solid var(--line);border-top:5px solid var(--gold);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 60px -20px var(--glow)}
+.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:15px}
+.login-brand svg{width:32px;height:32px;color:var(--gold)}
+.login-brand b{color:var(--gold)}
+.login-card h2{font-size:25px;font-weight:800;line-height:1.2}
+.login-card p{color:var(--muted);font-size:14px;margin:6px 0 20px}
+.login-card label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#dfe4ff}
+.login-card input,.login-card select{width:100%;padding:12px 14px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:#fff}
+.login-card input::placeholder{color:#7f89b8}
+.login-card input:focus,.login-card select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.login-card button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:background .2s}
+.login-card button:hover{background:var(--gold-2)}
+.login-card button:disabled{opacity:.6;cursor:wait}
+.login-card form{display:none}
+.login-card form.show{display:block}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:10px;margin-bottom:6px}
+.login-card .tabs button{flex:1;margin:0;padding:10px;background:transparent;color:var(--muted);font-size:14px}
+.login-card .tabs button.on{background:var(--gold);color:var(--navy)}
+.login-card .tabs button:hover{background:rgba(255,255,255,.08)}
+.login-card .tabs button.on:hover{background:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:700;margin:20px 0 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.login-card button.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#12142b;margin-top:14px}
+.login-card button.gbtn:hover{background:#eef0ff}
+.login-card button.linkbtn{width:auto;margin-top:10px;padding:0;background:none;color:var(--gold);font-size:13px;text-align:left;text-decoration:underline}
+.login-card button.linkbtn:hover{background:none;color:var(--gold-2)}
+#login-error{color:#ff8a80;font-size:13px;font-weight:600;margin-top:12px;min-height:18px}
+#login-info{color:#6ee7c8;font-size:13px;font-weight:600;margin-top:6px}
+select option{background:#0f1a47;color:#fff}
+.pw{position:relative}
+.pw input{padding-right:46px}
+.login-card .pw button.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;margin:0;padding:0;background:none;color:var(--muted);border-radius:10px;display:grid;place-items:center}
+.login-card .pw button.eye:hover{background:rgba(255,255,255,.1);color:#fff}
+.login-card .pw button.eye:before{content:"";width:20px;height:20px;background-color:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.login-card .pw button.eye[aria-pressed='true']:before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.9 17.9A10.4 10.4 0 0 1 12 19C5.5 19 2 12 2 12a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22'/%3E%3Cpath d='M14.1 14.1a3 3 0 0 1-4.2-4.2'/%3E%3C/svg%3E")}
+
+@media(max-width:980px){
+ .hero{grid-template-columns:200px 1fr}
+ .hero-building{display:none}
+}
+@media(max-width:820px){
+ .semester-content{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
+}
+@media(max-width:640px){
+ .brand{font-size:13px}
+ #who{display:none}
+ .hero{grid-template-columns:1fr;text-align:center;padding-bottom:70px}
+ .hero-copy{border-left:0;padding-left:0}
+ .hero-copy .swoosh{margin-left:auto;margin-right:auto}
+ .semester summary{font-size:16px;gap:12px;padding:14px}
+ .semester summary .count{width:84px}
+ .whatsapp{padding:30px 22px}
+ .row2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+
+<body class='locked checking'>
+
+<!-- LOGIN -->
+<div id='login'>
+  <div class='login-card'>
+    <div class='login-brand'>
+      <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M12 3v18M7 21h10M5 7h14'/><path d='M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z'/></svg>
+      <span>Fight for <b>SNLCians</b></span>
+    </div>
+    <h2 id='lg-title'>Welcome</h2>
+    <p id='lg-sub'>Login or register to access FIGHT FOR SNLCians resources.</p>
+    <div class='tabs' id='lg-tabs'>
+      <button class='on' data-tab='login' type='button'>Login</button>
+      <button data-tab='register' type='button'>Register</button>
+    </div>
+    <form class='show' id='form-login' novalidate='novalidate'>
+      <label for='li-email'>Email</label>
+      <input autocomplete='email' id='li-email' placeholder='you@example.com' type='email'/>
+      <label for='li-pass'>Password</label>
+      <div class='pw'><input autocomplete='current-password' id='li-pass' placeholder='Your password' type='password'/><button aria-label='Show password' aria-pressed='false' class='eye' type='button'></button></div>
+      <button class='linkbtn' id='forgot' type='button'>Forgot password?</button>
+      <button type='submit'>Login</button>
+    </form>
+    <form id='form-register' novalidate='novalidate'>
+      <label for='rg-name'>Full Name</label>
+      <input autocomplete='name' id='rg-name' placeholder='Your name' type='text'/>
+      <label for='rg-college'>College Name</label>
+      <input autocomplete='organization' id='rg-college' placeholder='e.g. ABC College' type='text'/>
+      <label for='rg-sem'>Current Semester</label>
+      <select id='rg-sem'><option value=''>Select semester</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
+      <label for='rg-email'>Email</label>
+      <input autocomplete='email' id='rg-email' placeholder='you@example.com' type='email'/>
+      <div class='row2'>
+        <div><label for='rg-pass'>Password</label>
+        <div class='pw'><input autocomplete='new-password' id='rg-pass' placeholder='Min 8 characters' type='password'/><button aria-label='Show password' aria-pressed='false' class='eye' type='button'></button></div></div>
+        <div><label for='rg-pass2'>Confirm Password</label>
+        <div class='pw'><input autocomplete='new-password' id='rg-pass2' placeholder='Repeat password' type='password'/><button aria-label='Show password' aria-pressed='false' class='eye' type='button'></button></div></div>
+      </div>
+      <button type='submit'>Create Account</button>
+    </form>
+    <form id='form-profile' novalidate='novalidate'>
+      <label for='pf-name'>Full Name</label>
+      <input autocomplete='name' id='pf-name' placeholder='Your name' type='text'/>
+      <label for='pf-college'>College Name</label>
+      <input autocomplete='organization' id='pf-college' placeholder='e.g. Surendranath Law College' type='text'/>
+      <label for='pf-sem'>Current Semester</label>
+      <select id='pf-sem'><option value=''>Select semester</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
+      <button type='submit'>Save and Continue</button>
+      <button class='linkbtn' id='pf-cancel' type='button'>Use a different account</button>
+    </form>
+    <div id='login-error'></div>
+    <div id='login-info'></div>
+    <div class='or' id='lg-or'>or</div>
+    <button class='gbtn' id='google-btn' type='button'>
+      <svg height='18' viewBox='0 0 48 48' width='18' xmlns='http://www.w3.org/2000/svg'><path d='M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z' fill='#EA4335'/><path d='M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z' fill='#4285F4'/><path d='M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z' fill='#FBBC05'/><path d='M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z' fill='#34A853'/></svg>
+      Continue with Google
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class='topbar'>
+    <div class='topbar-inner'>
+      <span class='brand'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' viewBox='0 0 24 24'><path d='M12 3v18M7 21h10M5 7h14'/><path d='M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z'/></svg>
+        <span>Fight for <b>SNLCians</b></span>
+      </span>
+      <div class='account'>
+        <span id='who'></span>
+        <button class='logout' id='logout' type='button'>Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class='header-inner'>
+    <div class='hero'>
+      <i class='stripe a'></i><i class='stripe c'></i><i class='stripe b'></i>
+
+      <div class='badge' aria-hidden='true'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' viewBox='0 0 24 24'><path d='M12 3v18M7 21h10M5 7h14'/><path d='M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z'/></svg>
+        <strong>Fight for<em>SNLCians</em></strong>
+        <small>Surendranath Law College</small>
+        <span>Your voice. Our fight.</span>
+      </div>
+
+      <div class='hero-copy'>
+        <span class='eyebrow'>Surendranath Law College</span>
+        <h1>FIGHT FOR <span>SNLCians</span></h1>
+        <svg class='swoosh' viewBox='0 0 360 8' preserveAspectRatio='none' aria-hidden='true'><path d='M0 6 Q180 -2 360 4' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round'/></svg>
+        <p class='tagline'>A Student-led Academic Initiative</p>
+        <a class='cta' href='#pick'>Pick your semester &#8595;</a>
+      </div>
+
+      <div class='hero-building' aria-hidden='true'>
+        <svg viewBox='0 0 300 340' preserveAspectRatio='xMaxYMid slice'>
+          <defs>
+            <linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2a3f8f'/><stop offset='1' stop-color='#0c1650'/></linearGradient>
+          </defs>
+          <rect x='40' y='60' width='280' height='300' fill='url(#bg)'/>
+          <rect x='40' y='54' width='280' height='10' fill='#c9d0ea' opacity='.8'/>
+          <g fill='#e8ecfb' opacity='.9'><rect x='60' y='40' width='6' height='14'/><rect x='84' y='40' width='6' height='14'/><rect x='108' y='40' width='6' height='14'/><rect x='132' y='40' width='6' height='14'/><rect x='156' y='40' width='6' height='14'/><rect x='180' y='40' width='6' height='14'/><rect x='204' y='40' width='6' height='14'/><rect x='228' y='40' width='6' height='14'/><rect x='252' y='40' width='6' height='14'/><rect x='276' y='40' width='6' height='14'/></g>
+          <rect x='120' y='20' width='50' height='40' fill='#cfd6ef'/><rect x='116' y='14' width='58' height='8' fill='#e8ecfb'/>
+          <g fill='#0a1030' opacity='.85'><rect x='60' y='84' width='26' height='52' rx='13'/><rect x='108' y='84' width='26' height='52' rx='13'/><rect x='156' y='84' width='26' height='52' rx='13'/><rect x='204' y='84' width='26' height='52' rx='13'/><rect x='252' y='84' width='26' height='52' rx='13'/>
+          <rect x='60' y='214' width='26' height='60' rx='13'/><rect x='108' y='214' width='26' height='60' rx='13'/><rect x='204' y='214' width='26' height='60' rx='13'/><rect x='252' y='214' width='26' height='60' rx='13'/></g>
+          <rect x='60' y='150' width='200' height='46' rx='3' fill='#f4f6ff'/>
+          <text x='160' y='170' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='800' font-size='12' fill='#0a1030'>SURENDRANATH</text>
+          <text x='160' y='186' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='800' font-size='12' fill='#0a1030'>LAW COLLEGE</text>
+          <g fill='#f4f6ff' opacity='.8'><rect x='148' y='214' width='6' height='70'/><rect x='168' y='214' width='6' height='70'/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class='container'>
+
+<div class='intro' id='pick'>
+  <h2>Pick your semester</h2>
+  <p>To Access Syllabus, Previous Year Questions, Bare Acts and Suggestive Notes and many more.</p>
+  <ul class='legend'><li>Syllabus &amp; PYQs</li><li>Bare Acts</li><li>Suggestive Notes</li></ul>
+</div>
+
+<div id='semesters'></div>
+
+<!-- WHATSAPP COMMUNITY -->
+<div class='whatsapp'>
+<h2>Join our WhatsApp community</h2>
+<p>Get new study materials, notes and academic announcements as soon as they are posted.</p>
+<a href='https://chat.whatsapp.com/IJzNTFSaSHAHOjfRZpsN6v?s=cl&amp;p=i&amp;iam=2' rel='noopener' target='_blank'>Join WhatsApp community</a>
+</div>
+
+</div>
+
+<footer>
+<p><strong>FIGHT FOR <b>SNLCians</b></strong></p>
+<p>Website maintained by Jishnu Das</p>
+<p>Contact us: +91 8637894005</p>
+</footer>
+
+<script>
+
+setTimeout(function(){document.body.classList.remove('checking');},6000);
+
+/* ---------- CONTENT DATA ----------
+   To add a file: replace a null with ['Title','https://drive.google.com/...']
+   Each semester: [syllabus list, bare acts list, notes list]  (null = Coming soon) */
+var D='https://drive.google.com/file/d/';
+var L='/view?usp=drive_link';
+function f(t,id,suffix){return [t,D+id+(suffix||L)];}
+var NAMES=['First','Second','Third','Fourth','Fifth','Sixth','Seventh','Eighth','Ninth','Tenth'];
+var SEMS=[
+ [[null],[null,null,null,null,null],[null,null,null,null,null]],
+ [[null],[null,null,null,null,null],[null,null,null,null,null]],
+ [[f('Syllabus + Previous Year Questions','1YDUABLOKFFml2-h1fEGbazhIEN_78OtT')],
+  [f('THE COMPETITION ACT, 2002','1SMGgOLNXZuM2Zt7LItTndLNXM-S6CMeW'),f('THE CONSUMER PROTECTION ACT, 2019','1EWmVxFs3Ay8QZnaOk7N8t09GninTuCRQ'),f('THE MOTOR VEHICLES ACT, 1988','1x86W8cl6cCBzGtoiY1P6ddVnac7DBSgn')],
+  [f('Political Thought','1WwGcFBxFHyqH0u6-ne1cR2OMLoGjCZA7'),null,null,null,null]],
+ [[null],[null,null,null,null,null],[null,null,null,null,null]],
+ [[f('Syllabus + Previous Year Questions','1X1TSMpTq3SmAM5bvRfPt7DmwHv5bF21g')],
+  [f('THE CONSTITUTION OF INDIA','1Qjb8QeZ2H7fjfL_iDakvvztU0MlFIO-B'),f('THE INDIAN EASEMENTS ACT, 1882','1roGI7GK8oMqURCC-BxrLbCpGbuZztXrk'),f('THE TRANSFER OF PROPERTY ACT, 1882','1fjp8IynqFdWQvfBYUWq54lvXO6UHwe_P')],
+  [null,null,null,null,null]],
+ [[null],[null,null,null,null],[null,null,null,null,null]],
+ [[f('Syllabus + Previous Year Questions','1WNhytmiM349OlftCB9n73TO3bfNZizEo')],
+  [f('THE BANKING REGULATION ACT, 1949','1ODVhipnDpTgohKaUAS4NP10CflaUYm1m'),f('THE INDIAN EVIDENCE ACT, 1872','16TR4DXqgRMkbFg8MB8ljGhpv2d4QXMBg'),f('THE BHARATIYA SAKSHYA ADHINIYAM, 2023','1E5i3fW7SskDSsYsj6T2ba35LqaX-0XT-'),f('THE NEGOTIABLE INSTRUMENTS ACT, 1881','1pJT3Din3fGdBWseK119ZgfcW8ZBKpIfN')],
+  [f('Banking Law','1Rm2pvQH-BMwZsuxVtu_eNj-HuS-Fw248'),f('Public International Law','1c7i7JQitEs4l96sdOUmjNBuLzd8vDPbm'),f('Jurisprudence','193W4esARIsgcJxUtl82y5OLktSuqJhHe','/view?usp=drivesdk'),null]],
+ [[null],[null,null,null,null],[null,null,null,null]],
+ [[null],[null,null,null,null],[null,null,null,null]],
+ [[null],[null,null,null,null],[null,null,null,null]]
+];
+var SECTIONS=['Syllabus and Previous Year Questions','Bare Acts','Suggestive Notes'];
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function item(x){
+  if(!x){return "<a class='soon' aria-disabled='true' href='#' tabindex='-1'><i class='ic'></i><em>Coming soon</em><span class='dl'></span></a>";}
+  return "<a href='"+esc(x[1])+"' rel='noopener' target='_blank'><i class='ic'></i><em>"+esc(x[0])+"</em><span class='dl'></span></a>";
+}
+var host=document.getElementById('semesters');
+for(var i=0;i<SEMS.length;i++){
+  var total=0,ready=0,html='';
+  for(var k=0;k<3;k++){
+    html+="<div class='section-title'>"+SECTIONS[k]+"</div><div class='download-list'>";
+    for(var m=0;m<SEMS[i][k].length;m++){total++;if(SEMS[i][k][m]){ready++;}html+=item(SEMS[i][k][m]);}
+    html+="</div>";
+  }
+  var d=document.createElement('details');d.className='semester';
+  d.innerHTML="<summary>"+NAMES[i]+" Semester<span class='count'>"+ready+" of "+total+" ready<i style='--p:"+Math.round(ready/total*100)+"%'></i></span></summary><div class='semester-content'>"+html+"</div>";
+  host.appendChild(d);
+}
+
+var eyes=document.querySelectorAll('.eye');
+for(var j=0;j<eyes.length;j++){eyes[j].addEventListener('click',function(){
+  var inp=this.parentNode.querySelector('input');var show=inp.type==='password';
+  inp.type=show?'text':'password';
+  this.setAttribute('aria-pressed',show?'true':'false');
+  this.setAttribute('aria-label',show?'Hide password':'Show password');
+});}
+
+</script>
+
+<script type='module'>
+
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+var firebaseConfig={
+  apiKey:'AIzaSyCrc8JhKk8tYvXC36bWwnzOqFd8ATCHLJg',
+  authDomain:'fight-for-snlcians.firebaseapp.com',
+  projectId:'fight-for-snlcians',
+  storageBucket:'fight-for-snlcians.firebasestorage.app',
+  messagingSenderId:'964979300543',
+  appId:'1:964979300543:web:181de745ff1e6e90a10e0a'
+};
+
+var app=initializeApp(firebaseConfig);
+var auth=getAuth(app);
+var db=getFirestore(app);
+var body=document.body;
+var busy=false;
+
+function $(id){return document.getElementById(id);}
+var errBox=$('login-error'),infoBox=$('login-info');
+function showErr(m){errBox.textContent=m||'';infoBox.textContent='';}
+function showInfo(m){infoBox.textContent=m||'';errBox.textContent='';}
+
+function friendly(e){
+  var c=(e&&e.code)||'';
+  var map={
+    'auth/email-already-in-use':'This email is already registered. Please login instead.',
+    'auth/invalid-email':'Please enter a valid email address.',
+    'auth/weak-password':'Password is too weak. Use at least 8 characters.',
+    'auth/invalid-credential':'Incorrect email or password.',
+    'auth/wrong-password':'Incorrect email or password.',
+    'auth/user-not-found':'No account found with this email. Please register first.',
+    'auth/too-many-requests':'Too many attempts. Please wait a few minutes and try again.',
+    'auth/network-request-failed':'Network error. Check your internet connection.',
+    'auth/popup-closed-by-user':'Google sign-in was cancelled.',
+    'auth/cancelled-popup-request':'Google sign-in was cancelled.',
+    'auth/unauthorized-domain':'This website domain is not authorised in Firebase yet.',
+    'permission-denied':'Could not save your details (database permission). Contact the site admin.'
+  };
+  return map[c]||'Something went wrong. Please try again.';
+}
+function emailOk(m){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);}
+function setBusy(v){
+  busy=v;
+  var bs=document.querySelectorAll('#login button');
+  for(var i=0;i<bs.length;i++){bs[i].disabled=v;}
+}
+
+function showView(v){
+  var ids={login:'form-login',register:'form-register',profile:'form-profile'};
+  for(var k in ids){$(ids[k]).classList.toggle('show',k===v);}
+  var isProfile=v==='profile';
+  $('lg-tabs').style.display=isProfile?'none':'flex';
+  $('lg-or').style.display=isProfile?'none':'flex';
+  $('google-btn').style.display=isProfile?'none':'flex';
+  var tb=document.querySelectorAll('#lg-tabs button');
+  for(var i=0;i<tb.length;i++){tb[i].classList.toggle('on',tb[i].getAttribute('data-tab')===v);}
+  if(isProfile){$('lg-title').textContent='Complete your profile';$('lg-sub').textContent='Just a few details to finish setting up your account.';}
+  else if(v==='register'){$('lg-title').textContent='Create your account';$('lg-sub').textContent='New here? Register once, then login anytime with your email and password.';}
+  else{$('lg-title').textContent='Welcome back';$('lg-sub').textContent='Login to access FIGHT FOR SNLCians resources.';}
+  showErr('');
+}
+var tabBtns=document.querySelectorAll('#lg-tabs button');
+for(var t=0;t<tabBtns.length;t++){
+  tabBtns[t].addEventListener('click',function(){showView(this.getAttribute('data-tab'));});
+}
+
+function unlock(profile,user){
+  body.classList.remove('locked');
+  body.classList.remove('checking');
+  var who=$('who');
+  if(who){who.textContent='Signed in as '+(profile&&profile.name?profile.name:(user.email||''));}
+  window.scrollTo(0,0);
+}
+function lock(){
+  body.classList.add('locked');
+  body.classList.remove('checking');
+}
+
+async function route(user){
+  try{
+    var snap=await getDoc(doc(db,'users',user.uid));
+    if(snap.exists()){unlock(snap.data(),user);}
+    else{
+      lock();
+      $('pf-name').value=user.displayName||'';
+      showView('profile');
+    }
+  }catch(e){
+    lock();showView('login');showErr(friendly(e));
+  }
+}
+
+onAuthStateChanged(auth,function(user){
+  if(busy){return;}
+  if(!user){lock();showView('login');return;}
+  route(user);
+});
+
+getRedirectResult(auth).catch(function(e){showErr(friendly(e));});
+
+$('form-login').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var em=$('li-email').value.trim(),pw=$('li-pass').value;
+  if(!emailOk(em)){showErr('Please enter a valid email.');return;}
+  if(!pw){showErr('Please enter your password.');return;}
+  showErr('');setBusy(true);
+  try{
+    var cred=await signInWithEmailAndPassword(auth,em,pw);
+    busy=false;await route(cred.user);
+  }catch(e){showErr(friendly(e));}
+  setBusy(false);
+});
+
+$('forgot').addEventListener('click',async function(){
+  var em=$('li-email').value.trim();
+  if(!emailOk(em)){showErr('Enter your email above, then tap "Forgot password?".');return;}
+  setBusy(true);
+  try{
+    await sendPasswordResetEmail(auth,em);
+    showInfo('Password reset link sent. Check your inbox (and spam folder).');
+  }catch(e){showErr(friendly(e));}
+  setBusy(false);
+});
+
+$('form-register').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var n=$('rg-name').value.trim(),c=$('rg-college').value.trim(),s=$('rg-sem').value;
+  var em=$('rg-email').value.trim(),p1=$('rg-pass').value,p2=$('rg-pass2').value;
+  if(n.length<2){showErr('Please enter your full name.');return;}
+  if(c.length<2){showErr('Please enter your college name.');return;}
+  if(!s){showErr('Please select your semester.');return;}
+  if(!emailOk(em)){showErr('Please enter a valid email.');return;}
+  if(p1.length<8){showErr('Password must be at least 8 characters.');return;}
+  if(p1!==p2){showErr('Passwords do not match.');return;}
+  showErr('');setBusy(true);
+  try{
+    var cred=await createUserWithEmailAndPassword(auth,em,p1);
+    try{await updateProfile(cred.user,{displayName:n});}catch(x){}
+    await setDoc(doc(db,'users',cred.user.uid),{name:n,college:c,semester:s,email:em,provider:'password',createdAt:serverTimestamp()});
+    busy=false;await route(cred.user);
+  }catch(e){showErr(friendly(e));}
+  setBusy(false);
+});
+
+$('google-btn').addEventListener('click',async function(){
+  showErr('');setBusy(true);
+  var provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  try{
+    var cred=await signInWithPopup(auth,provider);
+    busy=false;await route(cred.user);
+  }catch(e){
+    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){
+      try{await signInWithRedirect(auth,provider);return;}catch(x){showErr(friendly(x));}
+    }else{showErr(friendly(e));}
+  }
+  setBusy(false);
+});
+
+$('form-profile').addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var user=auth.currentUser;
+  if(!user){showView('login');return;}
+  var n=$('pf-name').value.trim(),c=$('pf-college').value.trim(),s=$('pf-sem').value;
+  if(n.length<2){showErr('Please enter your full name.');return;}
+  if(c.length<2){showErr('Please enter your college name.');return;}
+  if(!s){showErr('Please select your semester.');return;}
+  showErr('');setBusy(true);
+  try{
+    await setDoc(doc(db,'users',user.uid),{name:n,college:c,semester:s,email:user.email||'',provider:'google',createdAt:serverTimestamp()});
+    busy=false;await route(user);
+  }catch(e){showErr(friendly(e));}
+  setBusy(false);
+});
+$('pf-cancel').addEventListener('click',async function(){
+  await signOut(auth);showView('login');
+});
+
+var lo=$('logout');
+if(lo){lo.addEventListener('click',async function(){
+  await signOut(auth);
+  $('li-pass').value='';
+  lock();showView('login');
+  window.scrollTo(0,0);
+});}
+
+</script>
+
+</body>
+</html>
