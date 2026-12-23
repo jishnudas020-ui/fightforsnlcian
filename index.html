@@ -378,17 +378,28 @@ function item(x){
   return "<a href='"+esc(x[1])+"' rel='noopener' target='_blank'><i class='ic'></i><em>"+esc(x[0])+"</em><span class='dl'></span></a>";
 }
 var host=document.getElementById('semesters');
-for(var i=0;i<SEMS.length;i++){
-  var total=0,ready=0,html='';
-  for(var k=0;k<3;k++){
-    html+="<div class='section-title'>"+SECTIONS[k]+"</div><div class='download-list'>";
-    for(var m=0;m<SEMS[i][k].length;m++){total++;if(SEMS[i][k][m]){ready++;}html+=item(SEMS[i][k][m]);}
-    html+="</div>";
+function renderSemesters(data){
+  var open=[].map.call(host.children,function(d){return d.open;});
+  host.innerHTML='';
+  for(var i=0;i<data.length;i++){
+    var total=0,ready=0,html='';
+    for(var k=0;k<3;k++){
+      html+="<div class='section-title'>"+SECTIONS[k]+"</div><div class='download-list'>";
+      for(var m=0;m<data[i][k].length;m++){total++;if(data[i][k][m]){ready++;}html+=item(data[i][k][m]);}
+      html+="</div>";
+    }
+    var d=document.createElement('details');d.className='semester';d.open=!!open[i];
+    d.innerHTML="<summary>"+NAMES[i]+" Semester<span class='count'>"+ready+" of "+total+" ready<i style='--p:"+(total?Math.round(ready/total*100):0)+"%'></i></span></summary><div class='semester-content'>"+html+"</div>";
+    host.appendChild(d);
   }
-  var d=document.createElement('details');d.className='semester';
-  d.innerHTML="<summary>"+NAMES[i]+" Semester<span class='count'>"+ready+" of "+total+" ready<i style='--p:"+Math.round(ready/total*100)+"%'></i></span></summary><div class='semester-content'>"+html+"</div>";
-  host.appendChild(d);
 }
+renderSemesters(SEMS);
+/* live data saved by the admin app */
+window.showCatalog=function(sems){
+  renderSemesters(sems.map(function(s){return ['a','b','c'].map(function(k){
+    return (s[k]||[]).map(function(x){return x&&/^https:\/\//i.test(x.u)?[x.t,x.u]:null;});
+  });}));
+};
 
 /* ---------- BLOCK ZOOM, COPY, SAVE ---------- */
 function stop(e){e.preventDefault();}
@@ -417,7 +428,7 @@ for(var j=0;j<eyes.length;j++){eyes[j].addEventListener('click',function(){
 
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,sendPasswordResetEmail,signOut,updateProfile} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 var firebaseConfig={
   apiKey:'AIzaSyCdXpZXxq3s0qOMJp_aV8fcCMEjCOb79EQ',
@@ -496,14 +507,29 @@ function unlock(profile,user){
   window.scrollTo(0,0);
 }
 function lock(){
+  endLive();
   body.classList.add('locked');
   body.classList.remove('checking');
 }
 
+var stopLive=null;
+function goLive(){
+  if(stopLive){return;}
+  stopLive=onSnapshot(doc(db,'content','catalog'),function(snap){
+    if(snap.exists()){window.showCatalog(snap.data().sems);}
+  },function(){stopLive=null;});
+}
+function endLive(){if(stopLive){stopLive();stopLive=null;}}
+
 async function route(user){
   try{
+    var ban=await getDoc(doc(db,'blocked',user.uid));
+    if(ban.exists()){await signOut(auth);lock();showView('login');showErr('Your account has been blocked. Please contact support.');return;}
     var snap=await getDoc(doc(db,'users',user.uid));
-    if(snap.exists()){unlock(snap.data(),user);}
+    if(snap.exists()){
+      unlock(snap.data(),user);goLive();
+      setDoc(doc(db,'users',user.uid),{lastLogin:serverTimestamp()},{merge:true}).catch(function(){});
+    }
     else{
       lock();
       $('pf-name').value=user.displayName||'';
@@ -560,7 +586,7 @@ $('form-register').addEventListener('submit',async function(ev){
   try{
     var cred=await createUserWithEmailAndPassword(auth,em,p1);
     try{await updateProfile(cred.user,{displayName:n});}catch(x){}
-    await setDoc(doc(db,'users',cred.user.uid),{name:n,college:c,semester:s,email:em,provider:'password',createdAt:serverTimestamp()});
+    await setDoc(doc(db,'users',cred.user.uid),{name:n,college:c,semester:s,email:cred.user.email,provider:'password',createdAt:serverTimestamp()});
     busy=false;await route(cred.user);
   }catch(e){showErr(friendly(e));}
   setBusy(false);
