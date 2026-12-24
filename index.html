@@ -5,7 +5,17 @@
 <meta charset='UTF-8'/>
 <meta content='width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no' name='viewport'/>
 <meta content='#f5f5f7' name='theme-color'/>
-<title>FIGHT FOR SNLCians | Surendranath Law College</title>
+<title>Fight for SNLCians: Study Material, Notes &amp; PYQ PDF</title>
+<meta name="description" content="Fight for SNLCians: free study material for Surendranath Law College B.A. LL.B. students. Syllabus, previous year question papers (PYQ), notes and bare acts.">
+<link rel="canonical" href="https://fightforsnlcians.vercel.app/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fight for SNLCians: Study Material, Notes &amp; PYQ PDF">
+<meta property="og:description" content="Syllabus, PYQs, notes and bare acts for Surendranath Law College students.">
+<meta property="og:url" content="https://fightforsnlcians.vercel.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Fight for SNLCians","alternateName":["Fight for SNLCian","FightForSNLCians"],"url":"https://fightforsnlcians.vercel.app/"}
+</script>
 <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
 <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css' rel='stylesheet'/>
 <style>
@@ -239,9 +249,11 @@ body.checking #login{display:none}
 }
 /* ===== DESKTOP: panel always visible ===== */
 @media(min-width:900px){
- .hm{padding-left:272px}
- .hm-d,.hm-d.open{width:272px;transform:none;visibility:visible;border-radius:0;box-shadow:none;border-right:1px solid var(--line)}
- .hm-shade,.hm-shade.open,.hm-bar .hm-btn{display:none}
+ .hm{transition:padding-left .4s var(--ease)}
+ body:has(#hm-d.open) .hm{padding-left:272px}
+ .hm-d{width:272px;border-right:1px solid var(--line)}
+ .hm-d.open{box-shadow:none}
+ .hm-shade,.hm-shade.open{display:none}
  #v-home,#v-sem,#v-about,#v-contact{max-width:920px;padding:24px 32px 48px}
  .nx-hero{padding:56px 32px 60px;border-radius:32px}
  .hm-about{padding:28px 32px;font-size:17px}
@@ -415,6 +427,8 @@ h2,h3,.hm-bar h1,.ban span,.pf-bar b,.pf-id b{font-family:var(--hd)}
 @media(max-width:360px){.bk{width:112px;margin-left:-56px}.b1{transform:translate(-86px,16px) rotate(-12deg)}.b3{transform:translate(86px,16px) rotate(12deg)}}
 @media(min-width:900px){.hx-art{height:240px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html,body{overflow-x:clip}
+@media(min-width:900px) and (max-height:600px){.hm-d,.hm-d.open{overflow-y:auto}#hm-nav{flex:none;overflow:visible}}
 </style>
 </head>
 
@@ -609,7 +623,9 @@ var FOLDER="<svg class='fo' viewBox='0 0 48 48' fill='none' stroke='#fff' stroke
 var PDF="<svg viewBox='0 0 40 48'><path d='M8 2h18l10 10v31a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z' fill='#fff' stroke='#d7262e' stroke-width='2.500'/><path d='M26 2v10h10' fill='none' stroke='#d7262e' stroke-width='2.500'/><rect x='1' y='23' width='32' height='15' rx='3' fill='#d7262e'/><text x='17' y='34.500' text-anchor='middle' font-size='11' font-weight='800' fill='#fff'>PDF</text></svg>";
 var EYE="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z'/><circle cx='12' cy='12' r='2.800'/></svg>";
 var still=matchMedia('(prefers-reduced-motion:reduce)');
+var wide=matchMedia('(min-width:900px)');
 function slide(el,from){
+  if(wide.matches){if(el.animate&&!still.matches){el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});}return;}
   if(el.animate&&!still.matches){el.animate([{transform:'translateX('+from+')',opacity:.3},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.22,.9,.3,1)'});}
 }
 function count(k){var n=CAT[CUR][k].filter(Boolean).length;return n?n+(n>1?' files':' file'):'Coming soon';}
@@ -669,7 +685,7 @@ function go(i,back){
   ORD.forEach(function(o,k){n+="<button type='button' class='sm' data-s='"+k+"'>"+o+" Semester</button>";});
   $q('hm-nav').innerHTML=n;}
   [].forEach.call($q('hm-nav').children,function(b){b.classList.toggle('on',+b.dataset.s===i);});
-  menu(false);window.scrollTo({top:back?SY[i]||0:0,behavior:'instant'});
+  menu(wide.matches&&$q('hm-d').classList.contains('open'));window.scrollTo({top:back?SY[i]||0:0,behavior:'instant'});
   if(go.ready){slide($q(view),back||i===-1?'-40%':'100%');}go.ready=true;
 }
 function menu(o){if(o){applyProfile();}else if($q('pf')){closeProfile();}$q('hm-d').classList.toggle('open',o);$q('hm-shade').classList.toggle('open',o);}
@@ -833,6 +849,7 @@ function friendly(e){
     'auth/popup-closed-by-user':'Google sign-in was cancelled.',
     'auth/cancelled-popup-request':'Google sign-in was cancelled.',
     'auth/unauthorized-domain':'This website domain is not authorised in Firebase yet.',
+    'unavailable':'Slow or no internet. Please refresh and try again.',
     'permission-denied':'Could not save your details (database permission). Contact the site admin.'
   };
   return map[c]||'Something went wrong. Please try again.';
@@ -887,28 +904,41 @@ function goLive(){
 }
 function endLive(){if(stopLive){stopLive();stopLive=null;}}
 
+var KEY='snlc-session';
+function readCache(uid){try{var c=JSON.parse(localStorage.getItem(KEY));return c&&c.uid===uid?c.profile:null;}catch(e){return null;}}
+function writeCache(uid,p){try{localStorage.setItem(KEY,JSON.stringify({uid:uid,profile:p}));}catch(e){}}
+function clearCache(){try{localStorage.removeItem(KEY);}catch(e){}}
+function within(p){return Promise.race([p,new Promise(function(_,no){setTimeout(function(){no({code:'unavailable'});},12000);})]);}
+function current(user){return auth.currentUser&&auth.currentUser.uid===user.uid;}
+
 async function route(user){
+  var cached=readCache(user.uid);
+  if(cached){unlock(cached,user);goLive();}
   try{
-    var ban=await getDoc(doc(db,'blocked',user.uid));
-    if(ban.exists()){await signOut(auth);lock();showView('login');showErr('Your account has been blocked. Please contact support.');return;}
-    var snap=await getDoc(doc(db,'users',user.uid));
+    var res=await within(Promise.all([getDoc(doc(db,'blocked',user.uid)),getDoc(doc(db,'users',user.uid))]));
+    if(!current(user)){return;}
+    var ban=res[0],snap=res[1];
+    if(ban.exists()){clearCache();await signOut(auth);lock();showView('login');showErr('Your account has been blocked. Please contact support.');return;}
     if(snap.exists()){
-      unlock(snap.data(),user);goLive();
+      var d=snap.data(),p={name:d.name,college:d.college,semester:d.semester};
+      writeCache(user.uid,p);
+      if(!cached){unlock(d,user);goLive();}
       setDoc(doc(db,'users',user.uid),{lastLogin:serverTimestamp()},{merge:true}).catch(function(){});
     }
     else{
-      lock();
+      clearCache();lock();
       $('pf-name').value=user.displayName||'';
       showView('profile');
     }
   }catch(e){
+    if(cached||!current(user)){return;}
     lock();showView('login');showErr(friendly(e));
   }
 }
 
 onAuthStateChanged(auth,function(user){
   if(busy){return;}
-  if(!user){lock();showView('login');return;}
+  if(!user){clearCache();lock();showView('login');return;}
   route(user);
 });
 
