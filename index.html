@@ -288,7 +288,7 @@ h2,h3,.hm-bar h1,.ban span,.pf-bar b,.pf-id b{font-family:var(--hd)}
 #pf-save{padding:7px 18px;background:#e8f1fd;color:var(--blue);font-size:14px}
 #pf section .msg:not(:empty){padding-bottom:12px;margin:0}
 #pf dl{padding-bottom:2px}
-#pf dl div{display:grid;grid-template-columns:36px 1fr;column-gap:12px;justify-content:stretch;align-items:center;padding:12px 0}
+#pf dl div{display:grid;grid-template-columns:36px 1fr;column-gap:12px;row-gap:2px;justify-content:stretch;align-items:center;padding:12px 0}
 #pf dl div:before{content:"";grid-row:1/3;width:36px;height:36px;border-radius:11px;background:var(--t) var(--i) center/19px no-repeat}
 #pf dt{font-size:12px;line-height:1.3}
 #pf dt{align-self:end}
@@ -653,7 +653,10 @@ $q('yr-list').onclick=function(e){var b=e.target.closest('button');if(b){go(+b.d
 $q('hx-go').onclick=function(){$q('yr').scrollIntoView({behavior:still.matches?'auto':'smooth'});};
 $q('pg-logo').src=document.querySelector('.hx-id img').src;
 var PAGES={'-1':['v-home','Home'],'-2':['v-about','About'],'-3':['v-contact','Contact Us']};
+var SY={};
+try{history.scrollRestoration='manual';}catch(e){}
 function go(i,back){
+  if(go.ready){SY[CUR]=window.scrollY;}
   if(!back){var s=history.state;try{history[!go.ready||i===CUR||(s&&(s.pf||s.pv))?'replaceState':'pushState']({pg:i},'');}catch(e){}}
   CUR=i;TAB=0;
   var view=i<0?PAGES[i][0]:'v-sem';
@@ -666,8 +669,8 @@ function go(i,back){
   ORD.forEach(function(o,k){n+="<button type='button' class='sm' data-s='"+k+"'>"+o+" Semester</button>";});
   $q('hm-nav').innerHTML=n;}
   [].forEach.call($q('hm-nav').children,function(b){b.classList.toggle('on',+b.dataset.s===i);});
-  menu(false);window.scrollTo(0,0);
-  if(go.ready){slide($q(view),i===-1?'-40%':'100%');}go.ready=true;
+  menu(false);window.scrollTo({top:back?SY[i]||0:0,behavior:'instant'});
+  if(go.ready){slide($q(view),back||i===-1?'-40%':'100%');}go.ready=true;
 }
 function menu(o){if(o){applyProfile();}else if($q('pf')){closeProfile();}$q('hm-d').classList.toggle('open',o);$q('hm-shade').classList.toggle('open',o);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);}});
