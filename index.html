@@ -541,6 +541,25 @@ html,body{overflow-x:clip}
 .pv-ctl span{width:42px;text-align:center}
 .pv-toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);width:max-content;max-width:86%;padding:9px 16px;border-radius:99px;background:rgba(0,0,0,.85);font-size:13px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .pv-toast.on{opacity:1}
+
+/* ===== PANEL DROPDOWN, NEW PAGES, PROFILE EDIT, LOGIN RING ===== */
+#v-news,#v-fb{width:100%;max-width:600px;margin:0 auto;padding:12px 16px 36px}
+#news-list .pg-card{margin-bottom:10px}
+#hm-nav .sl-t{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;margin:8px 0 4px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#eef1fa;color:#0a1a3f;font-size:14.5px;font-weight:700;text-align:left}
+#hm-nav .sl-t svg{width:20px;height:20px;flex:none;transition:transform .2s}
+#hm-nav .sl-t[aria-expanded=true] svg{transform:rotate(180deg)}
+#hm-nav .sl[hidden]{display:none}
+.pg-card.fb{padding:18px}
+.fb label{display:block;margin-bottom:8px;font-weight:600}
+.fb textarea{width:100%;padding:12px 14px;border:1px solid #c9c9d1;border-radius:12px;font:16px/1.5 var(--font);resize:vertical}
+.fb button,#pf-acad{width:100%;min-height:46px;margin-top:12px;border:0;border-radius:99px;background:#0a1a3f;color:#fff;font-weight:600}
+#fb-msg{margin-top:8px;font-size:13px;text-align:center}
+#pf-acad{margin:0}
+#pf-acad:disabled{opacity:.55}
+#pf-amsg{margin:8px 0 18px;text-align:center}
+#pf section input#pf-col,#pf-se{flex:1;width:100%;min-width:0;padding:8px 0;border:0;border-radius:0;box-shadow:none;background:none;color:inherit;font-size:16px;font-weight:600}
+.login-brand{padding-top:8px}
+.login-brand .ring{box-shadow:0 0 0 3px #fff,0 0 0 6px #f5bd1f,0 14px 28px -12px rgba(10,26,63,.55)}
 </style>
 </head>
 
@@ -647,6 +666,14 @@ html,body{overflow-x:clip}
 </div>
 <p class='mt'>Website maintained by - Jishnu Das</p>
 </div>
+<div id='v-news' hidden>
+<div class='pg-hero'><h2>Updates &amp; Announcements</h2><p>Latest news for SNLCians.</p></div>
+<div id='news-list'></div>
+</div>
+<div id='v-fb' hidden>
+<div class='pg-hero'><h2>Feedback</h2><p>Tell us what to improve.</p></div>
+<div class='pg-card fb'><label for='fb-text'>Your feedback</label><textarea id='fb-text' rows='6' maxlength='1000' placeholder='Write here...'></textarea><button type='button' id='fb-send'>Send on WhatsApp</button><p id='fb-msg' role='status'></p></div>
+</div>
 <div id='v-sem' hidden><div id='semesters'></div></div>
 <div class='hm-shade' id='hm-shade'></div>
 <aside class='hm-d' id='hm-d'>
@@ -708,6 +735,9 @@ html,body{overflow-x:clip}
 <label class='pf-photo'><span id='pf-av'></span><small>Tap to change photo</small><input type='file' id='pf-file' accept='image/*' hidden></label>
 <div class='pf-id'><b id='pf-hn'></b><span id='pf-he'></span></div>
 <section><h4>Name</h4><div class='line'><input id='pf-nm' maxlength='40' autocomplete='name'><button type='button' id='pf-save'>Save</button></div><p class='msg' id='pf-msg'></p></section>
+<section><h4>College name</h4><div class='line'><input id='pf-col' maxlength='100' autocomplete='organization'></div></section>
+<section><h4>Semester</h4><div class='line'><select id='pf-se'><option value='1st'>1st</option><option value='2nd'>2nd</option><option value='3rd'>3rd</option><option value='4th'>4th</option><option value='5th'>5th</option><option value='6th'>6th</option><option value='7th'>7th</option><option value='8th'>8th</option><option value='9th'>9th</option><option value='10th'>10th</option></select></div></section>
+<button type='button' id='pf-acad'>Save college &amp; semester</button><p class='msg' id='pf-amsg' role='status'></p>
 <section><h4>Account details</h4><dl id='pf-info'></dl></section>
 <details><summary>Change password</summary><input type='password' id='pw-old' placeholder='Current password' autocomplete='current-password'><input type='password' id='pw-new' placeholder='New password' autocomplete='new-password'><input type='password' id='pw-re' placeholder='Repeat new password' autocomplete='new-password'><button type='button' id='pw-go'>Update password</button><p class='msg' id='pw-msg'></p></details>
 <button type='button' id='del-open'><span id='pf-tgs'></span>Delete account</button>
@@ -810,7 +840,7 @@ function home(){
 $q('yr-list').onclick=function(e){var b=e.target.closest('button');if(b){go(+b.dataset.s);}};
 $q('hx-go').onclick=function(){$q('yr').scrollIntoView({behavior:still.matches?'auto':'smooth'});};
 $q('pg-logo').src=document.querySelector('.hx-id img').src;
-var PAGES={'-1':['v-home','Home'],'-2':['v-about','About'],'-3':['v-contact','Contact Us']};
+var PAGES={'-1':['v-home','Home'],'-2':['v-about','About'],'-3':['v-contact','Contact Us'],'-4':['v-news','Updates'],'-5':['v-fb','Feedback']};
 var SY={};
 try{history.scrollRestoration='manual';}catch(e){}
 function go(i,back){
@@ -818,7 +848,7 @@ function go(i,back){
   if(!back){var s=history.state;try{history[!go.ready||i===CUR||(s&&(s.pf||s.pv))?'replaceState':'pushState']({pg:i},'');}catch(e){}}
   CUR=i;TAB=0;
   var view=i<0?PAGES[i][0]:'v-sem';
-  ['v-home','v-about','v-contact','v-sem'].forEach(function(v){$q(v).hidden=v!==view;});
+  ['v-home','v-about','v-contact','v-news','v-fb','v-sem'].forEach(function(v){$q(v).hidden=v!==view;});
   $q('hm-title').textContent=i<0?PAGES[i][1]:'Your Semester';
   if(i>=0){draw();}else if(i===-1&&go.ready){dash();}
   drawNav();
@@ -831,6 +861,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false)
 $q('hm-shade').onclick=function(){menu(false);};
 $q('hm-nav').onclick=function(e){
   var b=e.target.closest('button');if(!b){return;}
+  if(b.dataset.x==='sem'){
+    SEMOPEN=!SEMOPEN;drawNav();
+    if(SEMOPEN){this.querySelector('.sl-t').scrollIntoView({block:'start',behavior:'smooth'});}
+    return;
+  }
   if(b.dataset.x){
     if(!wide.matches){menu(false);}
     if(b.dataset.x==='search'){openSearch();}
@@ -1055,8 +1090,9 @@ var anim=null;
 function openProfile(){
   var P=window.PROF||{},d=saved();applyProfile();
   $q('pf-nm').value=d.name||P.name||$q('who').textContent;
-  $q('pf-info').innerHTML=[['Email',P.email],['College',P.college],['Semester',P.semester]].map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+esc(r[1]||'Not available')+"</dd></div>";}).join('');
-  note('pf-msg','');note('pw-msg','');note('del-msg','');
+  $q('pf-info').innerHTML=[['Email',P.email]].map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+esc(r[1]||'Not available')+"</dd></div>";}).join('');
+  $q('pf-col').value=P.college||'';$q('pf-se').value=P.semester||'';
+  note('pf-amsg','');note('pf-msg','');note('pw-msg','');note('del-msg','');
   $q('pf').classList.add('open');
   try{history.pushState({pg:CUR,pf:1},'');}catch(e){}
   if(!anim&&window.lottie){anim=lottie.loadAnimation({container:$q('pf-tgs'),renderer:'svg',loop:true,autoplay:true,animationData:TGS});}
@@ -1066,6 +1102,22 @@ function closeProfile(){if($q('pf').classList.contains('open')&&history.state&&h
 $q('vp').onclick=openProfile;
 $q('pf-x').onclick=closeProfile;
 $q('pf-save').onclick=function(){var n=$q('pf-nm').value.trim();if(!n){note('pf-msg','Enter your name.');return;}if(save({name:n})){applyProfile();dash();note('pf-msg','Name saved.',true);}};
+$q('pf-acad').onclick=function(){
+  var c=$q('pf-col').value.trim(),se=$q('pf-se').value,btn=this;
+  if(c.length<2){note('pf-amsg','Enter your college name.');return;}
+  if(!se){note('pf-amsg','Select your semester.');return;}
+  if(!window.onUpdateAcademic){note('pf-amsg','Still connecting. Try again in a moment.');return;}
+  btn.disabled=true;note('pf-amsg','Saving...');
+  window.onUpdateAcademic(c,se).then(function(){
+    window.PROF.college=c;window.PROF.semester=se;$q('hx-college').textContent=c;dash();note('pf-amsg','Saved.',true);
+  },function(){note('pf-amsg','Could not save. Check your internet and try again.');}).then(function(){btn.disabled=false;});
+};
+$q('fb-send').onclick=function(){
+  var t=$q('fb-text').value.trim(),P=window.PROF||{};
+  if(!t){$q('fb-msg').textContent='Write your feedback first.';return;}
+  $q('fb-msg').textContent='';
+  window.open('https://wa.me/918637894005?text='+encodeURIComponent('Feedback from '+$q('who').textContent+(P.semester?' ('+P.semester+' semester)':'')+':\n'+t),'_blank','noopener');
+};
 $q('pf-file').onchange=function(){
   var file=this.files[0];if(!file){return;}
   var img=new Image(),url=URL.createObjectURL(file);
@@ -1108,6 +1160,7 @@ function dash(){
     var h=rows(r[1],r[2]);$q(r[0]).innerHTML=h;$q(r[0]+'-s').hidden=!h;});
   $q('ann').innerHTML=NEWS.map(function(x){return "<p class='pg-card pg-text'><b>"+esc(x[0])+"</b><br>"+esc(x[1])+"</p>";}).join('');
   $q('ann-s').hidden=!NEWS.length;
+  $q('news-list').innerHTML=$q('ann').innerHTML||"<p class='none'>No announcements yet.</p>";
   drawNav();find();
 }
 /* files that appear in the live catalogue after this phone's first visit */
@@ -1123,6 +1176,7 @@ $q('pv-s').onclick=function(){var f=lib().fav||[],had=f.indexOf(OPEN)>-1;keep('f
 
 /* ---------- SIDE PANEL ---------- */
 function ic(p){return "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>"+p+"</svg>";}
+var SEMOPEN=false;
 function drawNav(){
   var m=mine(),P=window.PROF||{};
   function row(attr,icon,text,on){return "<button type='button' "+attr+(on?" class='on'":"")+">"+ic(icon)+"<span>"+text+"</span></button>";}
@@ -1130,14 +1184,15 @@ function drawNav(){
     +row("data-s='-1'","<path d='M4 11l8-7 8 7v9h-5v-6H9v6H4z'/>",'Home',CUR===-1)
     +row("data-x='search'","<circle cx='11' cy='11' r='7'/><path d='M16.5 16.5 21 21'/>",'Search')
     +row("data-x='saved'","<path d='M6 4h12v17l-6-4-6 4z'/>",'Saved')
-    +row("data-s='-2'","<circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/>",'About',CUR===-2)
+    +row("data-s='-4'","<path d='M4 10v4h3l8 5V5l-8 5zM18 9a4 4 0 0 1 0 6'/>",'Updates &amp; Announcements',CUR===-4)
     +row("data-s='-3'","<path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/>",'Contact us',CUR===-3)
-    +"</div><p class='nv-h'>Semesters</p>";
-  h+="<div class='sl'>";
+    +row("data-s='-5'","<path d='M4 5h16v11H9l-5 4zM8 9h8M8 12h5'/>",'Feedback',CUR===-5)
+    +row("data-s='-2'","<circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/>",'About',CUR===-2)
+    +"</div><button type='button' class='sl-t' data-x='sem' aria-expanded='"+SEMOPEN+"'><span>Choose your semester</span>"+ic("<path d='M6 9l6 6 6-6'/>")+"</button>";
+  h+="<div class='sl'"+(SEMOPEN?'':' hidden')+">";
   for(var k=0;k<10;k++){
-    var n=0;CAT[k].forEach(function(l){n+=l.filter(Boolean).length;});
     var c=[k===CUR?'on':'',k===m?'mine':''].join(' ').trim();
-    h+="<button type='button' data-s='"+k+"'"+(c?" class='"+c+"'":"")+"><i>"+(k+1)+"</i><span>"+ORD[k]+" Semester"+(k===m?'<small>Your semester</small>':'')+"</span><em>"+(n?n+(n>1?' files':' file'):'Soon')+"</em></button>";
+    h+="<button type='button' data-s='"+k+"'"+(c?" class='"+c+"'":"")+"><i>"+(k+1)+"</i><span>"+ORD[k]+" Semester"+(k===m?'<small>Your semester</small>':'')+"</span></button>";
   }
   h+='</div>';
   $q('hm-nav').innerHTML=h;
@@ -1332,6 +1387,14 @@ async function route(user){
     lock();showView('login');showErr(friendly(e));
   }
 }
+
+window.onUpdateAcademic=async function(college,semester){
+  var user=auth.currentUser;
+  if(!user){throw new Error('signed out');}
+  await within(setDoc(doc(db,'users',user.uid),{college:college,semester:semester},{merge:true}));
+  var p=readCache(user.uid)||{name:window.PROF&&window.PROF.name};
+  p.college=college;p.semester=semester;writeCache(user.uid,p);
+};
 
 onAuthStateChanged(auth,function(user){
   if(busy){return;}
