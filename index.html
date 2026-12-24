@@ -449,17 +449,31 @@ html,body{overflow-x:clip}
 .hm:has(#v-home:not([hidden])) .hm-bar #sr-open{color:#fff}
 #sr{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .22s,transform .22s,visibility .22s}
 #sr.open{opacity:1;visibility:visible;transform:none}
-.sr-top{display:flex;gap:6px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 6px;background:#fff}
-.sr-top button{width:40px;height:40px;border:0;background:none;font-size:32px;line-height:1;color:var(--blue)}
-.sr-top #q{flex:1;min-width:0;margin:0;min-height:46px}
-.sr-chips{display:flex;flex:none;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line)}
-.sr-chips button{flex:none;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;font-weight:600}
-.sr-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.sr-body{flex:1;overflow-y:auto;width:100%;max-width:640px;margin:0 auto;padding:12px 16px 32px}
-.sr-body .pi{gap:8px}
+.sr-head{flex:none;padding:calc(12px + env(safe-area-inset-top,0px)) 0 14px;border-radius:0 0 26px 26px;background:radial-gradient(90% 140% at 100% 0,#2a4ea6,transparent 65%),#0a1a3f;box-shadow:0 10px 24px -14px rgba(10,26,63,.8)}
+.sr-top{display:flex;align-items:center;gap:6px;width:100%;max-width:640px;margin:0 auto;padding:0 14px 0 6px}
+.sr-top svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sr-x{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:#fff}
+.sr-box{display:flex;flex:1;min-width:0;align-items:center;gap:10px;height:50px;padding:0 8px 0 16px;border:2px solid transparent;border-radius:99px;background:#fff;color:#7a839c}
+.sr-box:focus-within{border-color:#f5bd1f}
+#sr .sr-box input{flex:1;min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;color:#0a1a3f;font:500 16px Inter,sans-serif}
+#sr-clear{width:32px;height:32px;flex:none;padding:0;border:0;border-radius:50%;background:#eef1fa;color:#0a1a3f;font-size:20px;line-height:1}
+#sr-clear[hidden]{display:none}
+.sr-chips{display:flex;gap:8px;overflow-x:auto;width:100%;max-width:640px;margin:0 auto;padding:12px 14px 0;scrollbar-width:none}
+.sr-chips::-webkit-scrollbar{display:none}
+.sr-chips button{flex:none;padding:8px 15px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.08);color:#dfe5f7;font-size:13px;font-weight:600}
+.sr-chips button.on{background:#f5bd1f;border-color:#f5bd1f;color:#0a1a3f}
+.sr-body{flex:1;overflow-y:auto;width:100%;max-width:640px;margin:0 auto;padding:16px 16px 32px}
+.sr-body .pi{gap:10px}
+.sr-h{margin:0 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.sr-empty{padding:56px 24px;text-align:center}
+.sr-empty span{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:#fff3cf;color:#0a1a3f}
+.sr-empty svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sr-empty b{display:block;margin-bottom:6px;font-size:18px;color:#0a1a3f}
+.sr-empty p{margin:0;font-size:14px;color:var(--muted)}
 
 /* ===== SIDE PANEL ===== */
 .hm-d,.hm-d.open{width:min(86%,320px);background:#fff}
+#hm-nav{flex:1 1 0;min-height:0;overflow-y:auto}
 .hm-d .top{gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 18px;border:0;color:#fff;background:radial-gradient(90% 130% at 100% 0,#2a4ea6,transparent 65%),#0a1a3f}
 .hm-d .av{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px #f5bd1f}
 .me{min-width:0}
@@ -472,14 +486,18 @@ html,body{overflow-x:clip}
 #hm-nav .nv svg{width:21px;height:21px;flex:none}
 #hm-nav .nv button.on{background:#eef1fa;color:var(--navy)}
 #hm-nav .nv button.on svg{color:#c48a00}
-#hm-nav .yg{display:grid;flex:none;grid-template-columns:46px 1fr 1fr;gap:7px;align-items:center}
-#hm-nav .yg em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);padding-left:6px}
-#hm-nav .yg button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:46px;padding:4px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-weight:700;line-height:1.25}
-#hm-nav .yg button:before{display:none}
-#hm-nav .yg small{font-size:10.5px;font-weight:500;color:var(--muted)}
-#hm-nav .yg button.mine{border:2px solid #f5bd1f;background:#fff9e8}
-#hm-nav .yg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-#hm-nav .yg button.on small{color:#b9c4e4}
+#hm-nav .sl{display:flex;flex:none;flex-direction:column;gap:6px}
+#hm-nav .sl button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;font-size:14.5px;font-weight:600}
+#hm-nav .sl button:before{display:none}
+#hm-nav .sl i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:#eef1fa;color:#0a1a3f;font-style:normal;font-weight:700}
+#hm-nav .sl span{flex:1;min-width:0;line-height:1.25}
+#hm-nav .sl small{display:block;font-size:11px;color:#a06f00}
+#hm-nav .sl em{font-style:normal;font-size:12px;font-weight:500;color:var(--muted)}
+#hm-nav .sl button.mine{border:2px solid #f5bd1f;background:#fff9e8}
+#hm-nav .sl button.mine i{background:#f5bd1f}
+#hm-nav .sl button.on{background:#0a1a3f;border-color:#0a1a3f;color:#fff}
+#hm-nav .sl button.on i{background:#f5bd1f;color:#0a1a3f}
+#hm-nav .sl button.on em,#hm-nav .sl button.on small{color:#b9c4e4}
 .hm-act{display:grid;flex:none;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .hm-act .nx-side{margin:0;min-height:44px;padding:8px}
 .hm-act .logout{min-height:44px;height:100%}
@@ -650,8 +668,11 @@ html,body{overflow-x:clip}
 </aside></div></header>
 
 <div id='sr' role='dialog' aria-label='Search'>
-<div class='sr-top'><button type='button' id='sr-x' aria-label='Back'>&#8249;</button><input type='search' id='q' placeholder='Search acts, notes, syllabus' aria-label='Search study material' autocomplete='off'></div>
+<div class='sr-head'>
+<div class='sr-top'><button type='button' id='sr-x' aria-label='Back'><svg viewBox='0 0 24 24'><path d='M15 5l-7 7 7 7'/></svg></button>
+<div class='sr-box'><svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M16.5 16.5 21 21'/></svg><input type='text' inputmode='search' enterkeyhint='search' id='q' placeholder='Search acts, notes, syllabus' aria-label='Search study material' autocomplete='off'><button type='button' id='sr-clear' aria-label='Clear search' hidden>&times;</button></div></div>
 <div class='sr-chips' id='sr-c'><button type='button' data-k='-1' class='on'>All</button><button type='button' data-k='0'>Syllabus &amp; PYQs</button><button type='button' data-k='1'>Bare Acts</button><button type='button' data-k='2'>Notes</button></div>
+</div>
 <div class='sr-body'><div class='pi' id='q-r' aria-live='polite'></div></div>
 </div>
 
@@ -1112,15 +1133,13 @@ function drawNav(){
     +row("data-s='-2'","<circle cx='12' cy='12' r='9'/><path d='M12 11v5M12 8h.01'/>",'About',CUR===-2)
     +row("data-s='-3'","<path d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/>",'Contact us',CUR===-3)
     +"</div><p class='nv-h'>Semesters</p>";
-  for(var y=0;y<5;y++){
-    h+="<div class='yg'><em>Year "+(y+1)+"</em>";
-    [2*y,2*y+1].forEach(function(k){
-      var n=0;CAT[k].forEach(function(l){n+=l.filter(Boolean).length;});
-      var c=[k===CUR?'on':'',k===m?'mine':''].join(' ').trim();
-      h+="<button type='button' data-s='"+k+"'"+(c?" class='"+c+"'":"")+">"+ORD[k]+"<small>"+(k===m?'Your semester':n?n+(n>1?' files':' file'):'Soon')+"</small></button>";
-    });
-    h+='</div>';
+  h+="<div class='sl'>";
+  for(var k=0;k<10;k++){
+    var n=0;CAT[k].forEach(function(l){n+=l.filter(Boolean).length;});
+    var c=[k===CUR?'on':'',k===m?'mine':''].join(' ').trim();
+    h+="<button type='button' data-s='"+k+"'"+(c?" class='"+c+"'":"")+"><i>"+(k+1)+"</i><span>"+ORD[k]+" Semester"+(k===m?'<small>Your semester</small>':'')+"</span><em>"+(n?n+(n>1?' files':' file'):'Soon')+"</em></button>";
   }
+  h+='</div>';
   $q('hm-nav').innerHTML=h;
   $q('me-sub').textContent=m<0?'B.A. LL.B.':ORD[m]+' semester, B.A. LL.B.';
 }
@@ -1128,11 +1147,15 @@ function drawNav(){
 /* ---------- SEARCH ---------- */
 var KIND=-1;
 function find(){
-  var w=$q('q').value.toLowerCase().split(/\s+/).filter(Boolean),out=$q('q-r');
+  var v=$q('q').value,w=v.toLowerCase().split(/\s+/).filter(Boolean),out=$q('q-r'),idle=!w.length&&KIND<0,m=mine();
+  $q('sr-clear').hidden=!v;
   var a=all().filter(function(o){
     if(KIND>-1&&o.m.indexOf(SECTIONS[KIND])<0){return false;}
+    if(idle){return m>=0&&o.m.indexOf(ORD[m]+' Semester')===0;}
     var t=(o.x[0]+' '+o.m).toLowerCase();return w.every(function(s){return t.indexOf(s)>-1;});});
-  out.innerHTML=!w.length&&KIND<0?"<p class='none'><b>Find your material</b>Type a subject or Act name, or pick a category.</p>":rows(a,'No matching files. Try another word.');
+  if(a.length){out.innerHTML="<p class='sr-h'>"+(idle?'From your semester':a.length+(a.length>1?' results':' result'))+"</p>"+rows(a,'');return;}
+  out.innerHTML="<div class='sr-empty'><span><svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M16.5 16.5 21 21'/></svg></span><b>"
+    +(idle?'Find your material':'Nothing found')+"</b><p>"+(idle?'Type a subject or Act name, or pick a category.':'Try another word or category.')+"</p></div>";
 }
 function openSearch(){
   $q('sr').classList.add('open');dash();
@@ -1143,6 +1166,8 @@ function closeSearch(){$q('sr').classList.remove('open');if(history.state&&histo
 $q('sr-open').onclick=openSearch;
 $q('sr-x').onclick=closeSearch;
 $q('q').oninput=dash;
+$q('q').onkeydown=function(e){if(e.key==='Enter'){this.blur();}};
+$q('sr-clear').onclick=function(){$q('q').value='';dash();$q('q').focus();};
 $q('sr-c').onclick=function(e){var b=e.target.closest('button');if(!b){return;}KIND=+b.dataset.k;
   [].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});dash();};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$q('sr').classList.contains('open')&&!$q('pv').classList.contains('open')){closeSearch();}});
