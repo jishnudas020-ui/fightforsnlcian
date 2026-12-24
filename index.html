@@ -867,7 +867,7 @@ function openFile(x){
     if(r!==R){return;}
     lib.GlobalWorkerOptions.workerSrc=PDFJS+'legacy/build/pdf.worker.min.mjs';
     r.lib=lib;
-    r.task=lib.getDocument({url:'/api/pdf?id='+id,cMapUrl:PDFJS+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'standard_fonts/',isEvalSupported:false});
+    r.task=lib.getDocument({url:'/api/pdf?id='+id,cMapUrl:PDFJS+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS+'standard_fonts/',isEvalSupported:false,disableFontFace:true});
     r.task.onProgress=function(p){var e=$q('pv-pct');if(r===R&&e&&p.total){e.textContent='Loading '+Math.min(99,Math.round(p.loaded/p.total*100))+'%';}};
     return r.task.promise.then(function(doc){
       return doc.getPage(1).then(function(first){
@@ -911,9 +911,9 @@ function render(r,el){
     var cssW=parseFloat(el.style.width),base=page.getViewport({scale:1,rotation:rot}),scale=cssW/base.width;
     var vp=page.getViewport({scale:scale,rotation:rot});
     var dpr=Math.min(window.devicePixelRatio||1,2.5,Math.sqrt(8e6/(vp.width*vp.height)));
-    var c=document.createElement('canvas');c.width=vp.width*dpr;c.height=vp.height*dpr;
+    var c=document.createElement('canvas');c.width=Math.round(vp.width*dpr);c.height=Math.round(vp.height*dpr);
     if(el.job){el.job.cancel();}
-    el.job=page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[dpr,0,0,dpr,0,0]});
+    el.job=page.render({canvasContext:c.getContext('2d'),viewport:vp,transform:[c.width/vp.width,0,0,c.height/vp.height,0,0]});
     return el.job.promise.then(function(){el.innerHTML='';el.appendChild(c);return mark(r,el,page,vp);});
   }).catch(function(e){if(!e||e.name!=='RenderingCancelledException'){el.done=0;}});
 }
