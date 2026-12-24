@@ -653,7 +653,8 @@ $q('yr-list').onclick=function(e){var b=e.target.closest('button');if(b){go(+b.d
 $q('hx-go').onclick=function(){$q('yr').scrollIntoView({behavior:still.matches?'auto':'smooth'});};
 $q('pg-logo').src=document.querySelector('.hx-id img').src;
 var PAGES={'-1':['v-home','Home'],'-2':['v-about','About'],'-3':['v-contact','Contact Us']};
-function go(i){
+function go(i,back){
+  if(!back){var s=history.state;try{history[!go.ready||i===CUR||(s&&(s.pf||s.pv))?'replaceState':'pushState']({pg:i},'');}catch(e){}}
   CUR=i;TAB=0;
   var view=i<0?PAGES[i][0]:'v-sem';
   ['v-home','v-about','v-contact','v-sem'].forEach(function(v){$q(v).hidden=v!==view;});
@@ -683,11 +684,16 @@ function openFile(x){
   var f=document.createElement('iframe');f.id='pv-f';f.title=x[0];f.src=id?'https://drive.google.com/file/d/'+id+'/preview':x[1];
   $q('pv').querySelector('.pv-body').appendChild(f);
   zoom(1);$q('pv').classList.add('open');
-  try{history.pushState({pv:1},'');}catch(e){}
+  try{history.pushState({pv:1,pg:CUR},'');}catch(e){}
 }
 function shut(){$q('pv').classList.remove('open');var f=$q('pv-f');if(f){f.remove();}}
 function closeViewer(){shut();if(history.state&&history.state.pv){history.back();}}
-window.addEventListener('popstate',shut);
+window.addEventListener('popstate',function(e){
+  var s=e.state||{},p=typeof s.pg==='number'?s.pg:-1;
+  shut();
+  if(!s.pf&&$q('pf').classList.contains('open')){closeProfile();}
+  if(p!==CUR){go(p,true);}
+});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$q('pv').classList.contains('open')){closeViewer();}});
 $q('pv-x').onclick=closeViewer;
 $q('pv-in').onclick=function(){zoom(Z+.25);};
@@ -715,10 +721,11 @@ function openProfile(){
   $q('pf-info').innerHTML=[['Email',P.email],['College',P.college],['Semester',P.semester]].map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+esc(r[1]||'Not available')+"</dd></div>";}).join('');
   note('pf-msg','');note('pw-msg','');note('del-msg','');
   $q('pf').classList.add('open');
+  try{history.pushState({pg:CUR,pf:1},'');}catch(e){}
   if(!anim&&window.lottie){anim=lottie.loadAnimation({container:$q('pf-tgs'),renderer:'svg',loop:true,autoplay:true,animationData:TGS});}
   else if(anim){anim.play();}
 }
-function closeProfile(){$q('pf').classList.remove('open');$q('pf-del').classList.remove('show');if(anim){anim.pause();}}
+function closeProfile(){if($q('pf').classList.contains('open')&&history.state&&history.state.pf){history.back();}$q('pf').classList.remove('open');$q('pf-del').classList.remove('show');if(anim){anim.pause();}}
 $q('vp').onclick=openProfile;
 $q('pf-x').onclick=closeProfile;
 $q('pf-save').onclick=function(){var n=$q('pf-nm').value.trim();if(!n){note('pf-msg','Enter your name.');return;}if(save({name:n})){applyProfile();note('pf-msg','Name saved.',true);}};
