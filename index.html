@@ -502,6 +502,17 @@ html,body{overflow-x:clip}
 .hm-act .nx-side{margin:0;min-height:44px;padding:8px}
 .hm-act .logout{min-height:44px;height:100%}
 
+/* ===== DESKTOP SIDE PANEL: same width as the page offset, with a close button ===== */
+@media(min-width:900px){
+ .hm-d,.hm-d.open{width:272px}
+ .hm-d .top{position:relative;padding-right:46px}
+ .hm-d .top .hm-btn{display:block;position:absolute;top:10px;right:8px;width:34px;height:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 24px/34px var(--font);text-align:center}
+ .hm-d .top .hm-btn i{display:none}
+ .hm-d .top .hm-btn:after{content:'\00d7'}
+ .hx h2{white-space:normal}
+ .hx-copy{position:relative;z-index:1;min-width:0}
+}
+@media(min-width:900px) and (max-width:1199px){body:has(#hm-d.open) .hx-art{transform:scale(.74);transform-origin:100% 50%}}
 /* ===== PDF READER ===== */
 #pv{background:#2a2c31;height:100vh;height:100dvh}
 .pv-bar{gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 6px;background:#0a1a3f}
@@ -707,7 +718,7 @@ html,body{overflow-x:clip}
 <div id='v-sem' hidden><div id='semesters'></div></div>
 <div class='hm-shade' id='hm-shade'></div>
 <aside class='hm-d' id='hm-d'>
-<div class='top'><button class='hm-btn' type='button' aria-label='Menu'><i></i><i></i><i></i></button><div class='av'><svg viewBox='0 0 64 64' aria-hidden='true'>
+<div class='top'><button class='hm-btn' type='button' aria-label='Close menu'><i></i><i></i><i></i></button><div class='av'><svg viewBox='0 0 64 64' aria-hidden='true'>
 <circle cx='32' cy='32' r='32' fill='#13285f'/>
 <path d='M11 57c2-11 11-16 21-16s19 5 21 16a32 32 0 0 1-42 0z' fill='#050d28'/>
 <path d='M25 42l7 6 7-6-3-3h-8z' fill='#fff'/>
@@ -886,7 +897,13 @@ function go(i,back){
   menu(wide.matches&&$q('hm-d').classList.contains('open'));window.scrollTo({top:back?SY[i]||0:0,behavior:'instant'});
   if(go.ready){slide($q(view),back||i===-1?'-40%':'100%');}go.ready=true;
 }
-function menu(o){if(o){applyProfile();}else if($q('pf')){closeProfile();}$q('hm-d').classList.toggle('open',o);$q('hm-shade').classList.toggle('open',o);}
+var mw=null;
+/* the phone or browser Back button closes the panel */
+function watchBack(o){
+  if(o&&!mw&&window.CloseWatcher){mw=new CloseWatcher();mw.onclose=function(){mw=null;menu(false);};}
+  else if(!o&&mw){var w=mw;mw=null;w.destroy();}
+}
+function menu(o){watchBack(o);if(o){applyProfile();}else if($q('pf')){closeProfile();}$q('hm-d').classList.toggle('open',o);$q('hm-shade').classList.toggle('open',o);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);}});
 [].forEach.call(document.querySelectorAll('.hm-btn'),function(b){b.onclick=function(){menu(!$q('hm-d').classList.contains('open'));};});
 $q('hm-shade').onclick=function(){menu(false);};
