@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fightforsnlcians.vercel.app/sitemap.xml
