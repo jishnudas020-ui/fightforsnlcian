@@ -452,6 +452,13 @@ html,body{overflow-x:clip}
 .hm{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
 #pv-s.on{background:#f5bd1f;color:#0a1a3f}#pv-s.on svg{fill:currentColor}
 @media(min-width:900px){.tabbar{display:none}.hm{padding-bottom:0}.foot2{margin:36px 0 -48px;border-radius:24px 24px 0 0}}
+#hm-nav>*{flex:none}
+#hm-nav .nv-y{display:grid;grid-template-columns:52px 1fr 1fr;align-items:center;gap:6px;margin:3px 10px}
+#hm-nav .nv-y span{color:var(--muted);font-size:12.5px;font-weight:600}
+#hm-nav button.sg{justify-content:center;background:#ececf0;font-weight:600}
+#hm-nav button.sg:before{display:none}
+#hm-nav button.sg.on{background:var(--navy);color:#fff}
+.res{margin-top:0}
 </style>
 </head>
 
@@ -531,12 +538,11 @@ html,body{overflow-x:clip}
 <div class='bk b3'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h4'/></svg><b>Notes</b><small>Suggestive</small></div>
 </div>
 </section>
-<section class='dash'><h2 id='d-hi'>Welcome</h2><p id='d-sem'></p><button type='button' class='hx-go' id='d-go'>Open my semester</button></section><input type='search' id='q' placeholder='Search notes, acts, syllabus' aria-label='Search study material'><div class='pi' id='q-r' aria-live='polite'></div><div class='res'><button type='button' data-r='0'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 3h8l4 4v14H7zM10 12h6M10 16h6'/></svg>Syllabus &amp; PYQs</button><button type='button' data-r='1'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z'/></svg>Bare Acts</button><button type='button' data-r='2'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h11l3 3v13H5zM9 10h6M9 14h4'/></svg>Suggestive Notes</button></div><section class='sec' id='new-s'><h2 class='hm-h'>Newly added</h2><div class='pi' id='new'></div></section><section class='sec' id='rec-s'><h2 class='hm-h'>Recently viewed</h2><div class='pi' id='rec'></div></section><section class='sec' id='sav-s'><h2 class='hm-h'>Saved materials</h2><div class='pi' id='sav'></div></section><section class='sec' id='ann-s'><h2 class='hm-h'>Announcements</h2><div class='pi' id='ann'></div></section>
-<section class='yr' id='yr'>
+<section class='dash'><h2 id='d-hi'>Welcome</h2><p id='d-sem'></p><button type='button' class='hx-go' id='d-go'>Open my semester</button></section><input type='search' id='q' placeholder='Search notes, acts, syllabus' aria-label='Search study material'><div class='pi' id='q-r' aria-live='polite'></div><h2 class='hm-h'>Quick access</h2><div class='res'><button type='button' data-r='0'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 3h8l4 4v14H7zM10 12h6M10 16h6'/></svg>Syllabus &amp; PYQs</button><button type='button' data-r='1'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 4v16M7 20h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z'/></svg>Bare Acts</button><button type='button' data-r='2'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h11l3 3v13H5zM9 10h6M9 14h4'/></svg>Suggestive Notes</button></div><section class='sec' id='new-s'><h2 class='hm-h'>Newly added</h2><div class='pi' id='new'></div></section><section class='yr' id='yr'>
 <h2 class='hm-h'><span>Select your semester</span></h2>
 <div id='yr-list'></div>
 </section>
-
+<section class='sec' id='rec-s'><h2 class='hm-h'>Recently viewed</h2><div class='pi' id='rec'></div></section><section class='sec' id='sav-s'><h2 class='hm-h'>Saved materials</h2><div class='pi' id='sav'></div></section><section class='sec' id='ann-s'><h2 class='hm-h'>Announcements</h2><div class='pi' id='ann'></div></section>
 <a class='join' href='https://chat.whatsapp.com/IJzNTFSaSHAHOjfRZpsN6v?s=cl&amp;p=a&amp;iam=2' target='_blank' rel='noopener'>
 <i class='fa-brands fa-whatsapp' aria-hidden='true'></i>
 <h3>Join our WhatsApp community</h3>
@@ -556,7 +562,7 @@ html,body{overflow-x:clip}
 <a class='ct' href='tel:+918637894005'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></svg><span><b>Call us</b><small>8637894005</small></span></a>
 <a class='ct' href='https://wa.me/918637894005' target='_blank' rel='noopener'><i class='fa-brands fa-whatsapp' aria-hidden='true'></i><span><b>Message on WhatsApp</b><small>8637894005</small></span></a>
 </div>
-<p class='mt'>Website maintained by - Jishnu Das</p>
+<p class='mt'>Website maintained by Jishnu Das</p>
 </div>
 <div id='v-sem' hidden><div id='semesters'></div></div>
 <nav class='tabbar' aria-label='Main'><button type='button' data-n='Home'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 11l8-7 8 7v9h-5v-6H9v6H4z'/></svg>Home</button><button type='button' data-n='Semester'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 3h8l4 4v14H7zM10 12h6M10 16h6'/></svg>Semester</button><button type='button' data-n='Search'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5'/></svg>Search</button><button type='button' data-n='Saved'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 4h12v17l-6-4-6 4z'/></svg>Saved</button><button type='button' data-n='Profile'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-8 15-8 16 0'/></svg>Profile</button></nav>
@@ -706,11 +712,15 @@ function go(i,back){
   if(i>=0){draw();}else if(i===-1&&go.ready){dash();}
   mark(i===-1?'Home':i>=0?'Semester':'');
   if(!$q('hm-nav').firstChild){
-  var n="<button type='button' class='ho' data-s='-1'>Home</button><button type='button' class='ab' data-s='-2'>About</button><button type='button' class='cu' data-s='-3'>Contact Us</button>";
-  n+="<p class='nv-h'>Select your semester</p>";
-  ORD.forEach(function(o,k){n+="<button type='button' class='sm' data-s='"+k+"'>"+o+" Semester</button>";});
+  var n="<button type='button' class='ho' data-s='-1'>Home</button><p class='nv-h'>Semesters</p>";
+  for(var y=0;y<5;y++){
+    n+="<div class='nv-y'><span>Year "+(y+1)+"</span>";
+    [2*y,2*y+1].forEach(function(k){n+="<button type='button' class='sg' data-s='"+k+"' aria-label='"+ORD[k]+" Semester'>"+ORD[k]+" Sem</button>";});
+    n+="</div>";
+  }
+  n+="<p class='nv-h'>More</p><button type='button' class='ab' data-s='-2'>About us</button><button type='button' class='cu' data-s='-3'>Contact us</button>";
   $q('hm-nav').innerHTML=n;}
-  [].forEach.call($q('hm-nav').children,function(b){b.classList.toggle('on',+b.dataset.s===i);});
+  [].forEach.call($q('hm-nav').querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.s===i);});
   menu(wide.matches&&$q('hm-d').classList.contains('open'));window.scrollTo({top:back?SY[i]||0:0,behavior:'instant'});
   if(go.ready){slide($q(view),back||i===-1?'-40%':'100%');}go.ready=true;
 }
@@ -818,6 +828,7 @@ function dash(){
   [['new',live(d.fresh)],['rec',live(d.rec)],['sav',live(d.fav),'Tap the bookmark inside any PDF to save it here.']].forEach(function(r){
     var h=rows(r[1],r[2]);$q(r[0]).innerHTML=h;$q(r[0]+'-s').hidden=!h;});
   $q('ann').innerHTML=NEWS.length?NEWS.map(function(x){return "<p class='pg-card pg-text'><b>"+esc(x[0])+"</b><br>"+esc(x[1])+"</p>";}).join(''):"<p class='none'>No announcements right now.</p>";
+  $q('ann-s').hidden=!NEWS.length;
   find();
 }
 function find(){
