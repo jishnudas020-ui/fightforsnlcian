@@ -3,7 +3,7 @@
 
 <head>
 <meta charset='UTF-8'/>
-<meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover' name='viewport'/>
 <meta content='#0a1a3f' name='theme-color'/>
 <title>Fight for SNLCians: Study Material, Notes &amp; PYQ PDF</title>
 <meta name="description" content="Fight for SNLCians: free study material for Surendranath Law College B.A. LL.B. students. Syllabus, previous year question papers (PYQ), notes and bare acts.">
@@ -513,6 +513,18 @@ html,body{overflow-x:clip}
  .hx-copy{position:relative;z-index:1;min-width:0}
 }
 @media(min-width:900px) and (max-width:1199px){body:has(#hm-d.open) .hx-art{transform:scale(.74);transform-origin:100% 50%}}
+/* ===== NO PAGE ZOOM, SMOOTH SCROLLING ===== */
+html,body{touch-action:pan-x pan-y}
+/* the page behind an open screen must not scroll */
+html:has(#pf.open),html:has(#sr.open),html:has(#pv.open){overflow:hidden}
+@media(max-width:899px){html:has(#hm-d.open){overflow:hidden}}
+.pf-scroll,.sr-body,#hm-nav{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* blur behind bars makes some Android phones flicker while scrolling */
+.hm-bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hm-shade{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hm{min-height:100vh;min-height:100svh}
+/* no light strip under the dark footer on Home */
+.hm:has(#v-home:not([hidden])){padding-bottom:0}
 /* ===== PDF READER ===== */
 #pv{background:#2a2c31;height:100vh;height:100dvh}
 .pv-bar{gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 6px;background:#0a1a3f}
