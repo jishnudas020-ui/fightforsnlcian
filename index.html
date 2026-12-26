@@ -10,9 +10,19 @@
 <link rel="canonical" href="https://fightforsnlcians.vercel.app/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fight for SNLCians: Study Material, Notes &amp; PYQ PDF">
-<meta property="og:description" content="Syllabus, PYQs, notes and bare acts for Surendranath Law College students.">
+<meta property="og:title" content="Fight for SNLCians: Notes, Syllabus &amp; PYQs">
+<meta property="og:description" content="Study materials for B.A. LL.B. students: syllabus, PYQs, notes and bare acts.">
 <meta property="og:url" content="https://fightforsnlcians.vercel.app/">
+<meta property="og:site_name" content="Fight for SNLCians">
+<meta property="og:image" content="https://fightforsnlcians.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fight for SNLCians study material banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fight for SNLCians: Notes, Syllabus &amp; PYQs">
+<meta name="twitter:description" content="Study materials for B.A. LL.B. students: syllabus, PYQs, notes and bare acts.">
+<meta name="twitter:image" content="https://fightforsnlcians.vercel.app/og-image.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Fight for SNLCians","alternateName":["Fight for SNLCian","FightForSNLCians"],"url":"https://fightforsnlcians.vercel.app/"}
 </script>
@@ -1620,6 +1630,139 @@ if(lo){lo.addEventListener('click',async function(){
 <script>
 /* logout: menu/profile band karke Home par lao */
 document.getElementById('logout').addEventListener('click',function(){go(-1);});
+</script>
+<style>
+#login{gap:56px;background:radial-gradient(70% 60% at 15% 0,#24407f,transparent 70%),#0a1a3f}
+.login-card{max-width:440px;border-top:5px solid var(--gold);animation:lgin .45s var(--ease)}
+@keyframes lgin{from{opacity:0;transform:translateY(14px)}}
+.lg-side{display:none;color:#fff;max-width:380px}
+.lg-side h3{font-size:40px;line-height:1.15;letter-spacing:-.02em}
+.lg-side ul{list-style:none;margin-top:28px}
+.lg-side li{padding:14px 0;border-top:1px solid rgba(255,255,255,.15);color:#c5cfe8}
+.lg-side li b{display:block;color:var(--gold)}
+@media(min-width:900px){.lg-side{display:block}}
+.row2{grid-template-columns:1fr}
+#login .bad{border-color:#c62828}#login .good{border-color:#1b7f46}
+.lg-hint{font-size:12.5px;margin-top:5px;color:#c62828}.lg-hint:empty{display:none}
+.lg-hint.ok{color:#1b7f46}.lg-hint.warn{color:#8a5a00}
+.lg-meter{height:5px;margin-top:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.lg-meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.lg-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.login-card .lg-chips button{margin:0;min-height:42px;padding:0;background:#fff;color:var(--ink);border:1px solid #c9c9d1;border-radius:12px;font-size:14px}
+.login-card .lg-chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#login-error:not(:empty),#login-info:not(:empty){padding:11px 12px;border-radius:12px}
+#login-error{color:#a31f1f;background:#fdecec}#login-info{color:#14663a;background:#e7f6ed}
+.login-card form button[type=submit]:disabled:after{content:"";display:inline-block;width:15px;height:15px;margin-left:10px;vertical-align:-2px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:lgspin .7s linear infinite}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.login-card{animation:none}}
+</style>
+<script>
+/* Login/Register UI enhancements. Auth logic unchanged. */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,c,h){var e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e}
+var side=el('aside','lg-side','<h3>Your study materials, in one place</h3><ul><li><b>Syllabus and PYQs</b>Know what to study and how it has been asked</li><li><b>Bare Acts</b>The law, ready to open on your phone</li><li><b>Notes</b>Subject notes to help you revise</li></ul>');
+$('login').prepend(side);
+function hint(inp){var box=inp.closest('.pw')||inp;var h=el('div','lg-hint');h.setAttribute('aria-live','polite');box.after(h);return h}
+function mark(inp,h,msg,good){h.textContent=msg;h.className='lg-hint'+(good?' ok':'');inp.classList.toggle('bad',!!msg&&!good);inp.classList.toggle('good',!!good)}
+function check(id,test,msg){var i=$(id),h=hint(i);
+  function run(){var v=i.value.trim();if(!v){mark(i,h,'');return}mark(i,h,test(v)?'':msg,test(v))}
+  i.addEventListener('blur',run);i.addEventListener('input',function(){if(i.classList.contains('bad'))run()});}
+var mail=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},two=function(v){return v.length>1};
+check('li-email',mail,'Enter a valid email, like name@gmail.com');
+check('rg-email',mail,'Enter a valid email, like name@gmail.com');
+['rg-name','pf-name'].forEach(function(i){check(i,two,'Enter your full name')});
+['rg-college','pf-college'].forEach(function(i){check(i,two,'Enter your college name')});
+var p=$('rg-pass'),q=$('rg-pass2'),ph=hint(p),qh=hint(q),m=el('div','lg-meter','<i></i>');ph.before(m);
+function pass(){var v=p.value,n=(v.length>=8)+(v.length>=12)+/\d/.test(v)+/[^A-Za-z0-9]/.test(v);
+  if(v.length<8)n=Math.min(n,1);
+  var bar=m.firstChild;bar.style.width=v?Math.max(n,1)*25+'%':'0';bar.style.background=n<2?'#c62828':n<3?'#d99100':'#1b7f46';
+  mark(p,ph,!v?'':v.length<8?(8-v.length)+' more characters needed':n<3?'Good. Add a number or symbol to make it stronger':'Strong password',v.length>=8);
+  mark(q,qh,!q.value?'':q.value===v?'Passwords match':'Passwords do not match yet',q.value&&q.value===v)}
+p.addEventListener('input',pass);q.addEventListener('input',pass);
+['li-pass','rg-pass','rg-pass2'].forEach(function(id){var i=$(id),h=el('div','lg-hint warn');i.closest('.pw').after(h);
+  i.addEventListener('keyup',function(e){h.textContent=e.getModifierState&&e.getModifierState('CapsLock')?'Caps Lock is on':''});
+  i.addEventListener('blur',function(){h.textContent=''})});
+['rg-sem','pf-sem'].forEach(function(id){var s=$(id),g=el('div','lg-chips');g.setAttribute('role','group');g.setAttribute('aria-label','Current semester');
+  [].slice.call(s.options,1).forEach(function(o){var b=el('button','');b.type='button';b.textContent=o.text;b.setAttribute('aria-pressed','false');
+    b.onclick=function(){s.value=o.value;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b)})};g.appendChild(b)});
+  s.style.display='none';s.after(g)});
+$('login').addEventListener('input',function(){$('login-error').textContent=''});
+function net(){if(!navigator.onLine)$('login-error').textContent='You are offline. Check your internet connection.';else $('login-error').textContent=''}
+addEventListener('offline',net);addEventListener('online',net);
+})();
+</script>
+<style>
+#login{position:relative;overflow:hidden}
+#login:before,#login:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(90px);background:#f5bd1f;opacity:.18;top:-80px;right:-80px;animation:sm-drift 12s ease-in-out infinite alternate}
+#login:after{background:#4d7cff;opacity:.3;top:auto;right:auto;bottom:-90px;left:-90px;animation-delay:-6s}
+@keyframes sm-drift{to{transform:translate(50px,40px) scale(1.2)}}
+.login-card,.lg-side{position:relative;z-index:1}
+.login-card form.show>*{animation:sm-in .45s var(--ease) backwards}
+.login-card form.show>:nth-child(n+3){animation-delay:.06s}.login-card form.show>:nth-child(n+6){animation-delay:.12s}.login-card form.show>:nth-child(n+9){animation-delay:.18s}
+@keyframes sm-in{from{opacity:0;transform:translateX(18px)}}
+.login-card button[type=submit]:hover{box-shadow:0 12px 24px -10px rgba(10,26,63,.7);transform:translateY(-2px)}
+.sm-who{display:none;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#f1f3f9;animation:sm-in .5s var(--ease)}
+.sm-who b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:19px}
+.sm-who span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.login-card .sm-who button{width:auto;min-height:0;margin:0;padding:6px;background:none;color:var(--blue);font-size:13px}
+.back .sm-who{display:flex}
+.back #lg-tabs,.back label[for=li-email],.back #li-email,.back #li-email+.lg-hint{display:none!important}
+.back.goog label[for=li-pass],.back.goog #form-login .pw,.back.goog #forgot,.back.goog #form-login [type=submit],.back.goog #lg-or{display:none!important}
+.sm-pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(5,12,32,.65);backdrop-filter:blur(8px);visibility:hidden;opacity:0;transition:.35s}
+.sm-pop.open{visibility:visible;opacity:1}
+.sm-pop>div{width:100%;max-width:360px;padding:30px 22px;border-radius:28px;background:#fff;text-align:center;transform:translateY(40px) scale(.9);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.sm-pop.open>div{transform:none}
+.sm-pop h3{font-size:24px}.sm-pop p{margin:8px 0 20px;color:var(--muted);font-size:14px}
+.sm-pop button{width:100%;min-height:50px;margin-top:10px;border:1px solid #c9c9d1;border-radius:99px;background:#fff;font-weight:600}
+.sm-pop button:first-of-type{border:0;background:var(--navy);color:#fff}
+@media(prefers-reduced-motion:reduce){#login *,#login:before,#login:after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* First visit: ask to register. Returning user: password only. */
+(function(){
+var $=function(i){return document.getElementById(i)},K='snlc-user';
+var card=document.querySelector('.login-card'),method='',asked=false;
+function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function set(v){try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}}
+var who=document.createElement('div');who.className='sm-who';who.innerHTML='<b></b><span></span><button type="button">Not you?</button>';
+$('lg-tabs').before(who);
+var pop=document.createElement('div');pop.className='sm-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-labelledby','sm-t');
+pop.innerHTML='<div><h3 id="sm-t">Are you a new user?</h3><p>Register first to open the study materials. It takes about a minute.</p><button type="button">Yes, register me</button><button type="button">No, I already have an account</button></div>';
+$('login').appendChild(pop);
+function tab(n){document.querySelector('#lg-tabs [data-tab='+n+']').click()}
+var btn=pop.querySelectorAll('button');
+btn[0].onclick=function(){pop.classList.remove('open');tab('register');$('rg-name').focus()};
+btn[1].onclick=function(){pop.classList.remove('open');tab('login');$('li-email').focus()};
+pop.addEventListener('keydown',function(e){if(e.key==='Escape')btn[1].click()});
+who.querySelector('button').onclick=function(){set(null);try{localStorage.removeItem('snlc-last-email')}catch(e){}
+  $('li-email').value=$('li-pass').value='';$('login-error').textContent='';render();$('li-email').focus()};
+function render(){
+  var b=document.body.classList,u=get();
+  if(!b.contains('locked')){pop.classList.remove('open');return}
+  var login=$('form-login').classList.contains('show'),back=!!(u&&u.email&&login);
+  card.classList.toggle('back',back);card.classList.toggle('goog',back&&u.method==='google');
+  if(back){
+    var n=u.name||u.email;
+    who.querySelector('b').textContent=n.charAt(0).toUpperCase();who.querySelector('span').textContent=u.email;
+    $('li-email').value=u.email;
+    $('lg-title').textContent='Welcome back'+(u.name?', '+u.name.split(' ')[0]:'');
+    $('lg-sub').textContent=u.method==='google'?'Continue with Google to open your materials.':'Just enter your password.';
+    if(u.method!=='google'&&!b.contains('checking'))setTimeout(function(){$('li-pass').focus()},100);
+  }
+  if(!u&&!asked&&login&&!b.contains('checking')){asked=true;setTimeout(function(){pop.classList.add('open');btn[0].focus()},400)}
+}
+['form-login','form-register'].forEach(function(f){$(f).addEventListener('submit',function(){method='password'})});
+$('google-btn').addEventListener('click',function(){method='google';try{sessionStorage.setItem('snlc-g','1')}catch(e){}});
+function remember(){
+  var p=window.PROF;if(document.body.classList.contains('locked')||!p||!p.email)return;
+  var old=get(),g='';try{g=sessionStorage.getItem('snlc-g');sessionStorage.removeItem('snlc-g')}catch(e){}
+  set({email:p.email,name:p.name||'',method:method||(g?'google':old&&old.email===p.email?old.method:'password')});
+}
+var mo=new MutationObserver(function(){remember();render()});
+[document.body,$('form-login'),$('form-register'),$('form-profile')].forEach(function(x){mo.observe(x,{attributes:true,attributeFilter:['class']})});
+render();
+})();
 </script>
 </body>
 </html>
