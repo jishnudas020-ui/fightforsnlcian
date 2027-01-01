@@ -2051,11 +2051,39 @@ function prose(t,safe){let h='',list='',rows=[],quote=[];
     else{flush();if(/^\s*(-{3,}|\*{3,})\s*$/.test(l))h+='<hr>';else if(m=l.match(/^#{1,6}\s+(.*)/))h+=`<h4>${inline(m[1])}</h4>`;else if(l.trim())h+=`<p>${inline(l)}</p>`}}
   flush();return h}
 const fileCard=(n,c)=>{n=n.trim().replace(/[\\\/:*?"<>|]/g,'_');return`<div class="dl"><span><b>${esc(n)}</b><small>${esc((n.split('.').pop()||'').toUpperCase())} file</small></span><button data-dl="${esc(n)}">Download</button><pre hidden>${esc(c)}</pre></div>`};
-function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let cv,g,y,fam='sans',ink='#17171a',align='left';
+const PW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,222,222,333,333,556,1000,1000,556,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,278,278,500,500,556,1000,1000,556,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556],[250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541,350,333,333,444,444,500,1000,1000,500,250,333,500,500,500,500,200,500,333,760,276,500,564,333,760,333,400,564,300,300,333,500,453,250,333,300,310,500,750,750,750,444,722,722,722,722,722,722,889,667,611,611,611,611,333,333,333,333,722,722,722,722,722,722,722,564,722,722,722,722,722,722,556,500,444,444,444,444,444,444,667,444,444,444,444,444,278,278,278,278,500,500,500,500,500,500,500,564,500,500,500,500,500,500,500,500],[250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520,350,333,333,500,500,500,1000,1000,500,250,333,500,500,500,500,220,500,333,747,300,500,570,333,747,333,400,570,300,300,333,556,540,250,333,300,330,500,750,750,750,500,722,722,722,722,722,722,1000,722,667,667,667,667,389,389,389,389,722,722,778,778,778,778,778,570,778,722,722,722,722,722,611,556,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,500,556,500],[250,333,420,500,500,833,778,214,333,333,500,675,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,675,675,675,500,920,611,611,667,722,611,611,722,722,333,444,667,556,833,667,722,611,722,611,500,556,722,611,833,611,556,556,389,278,389,422,500,333,500,500,444,500,444,278,500,500,278,278,444,278,722,500,500,500,500,389,389,278,500,444,667,444,444,389,400,275,400,541,350,333,333,556,556,500,889,889,500,250,389,500,500,500,500,275,500,333,760,276,500,675,333,760,333,400,675,300,300,333,500,523,250,333,300,310,500,750,750,750,500,611,611,611,611,611,611,889,667,611,611,611,611,333,333,333,333,722,667,722,722,722,722,722,675,722,722,722,722,722,556,611,500,500,500,500,500,500,500,667,444,444,444,444,444,278,278,278,278,500,500,500,500,500,500,500,675,500,500,500,500,500,444,500,444],[250,389,555,500,500,833,778,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,832,667,667,667,722,667,667,722,778,389,500,667,611,889,722,722,611,722,667,556,611,722,667,889,667,611,611,333,278,333,570,500,333,500,500,444,500,444,333,500,556,278,278,500,278,778,556,500,500,500,389,389,278,556,444,667,500,444,389,348,220,348,570,350,333,333,500,500,500,1000,1000,500,250,389,500,500,500,500,220,500,333,747,266,500,606,333,747,333,400,570,300,300,333,576,500,250,333,300,300,500,750,750,750,500,667,667,667,667,667,667,944,667,667,667,667,667,389,389,389,389,722,722,722,722,722,722,722,570,722,722,722,722,722,611,611,500,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,444,500,444]],FN=['Helvetica','Helvetica-Bold','Times-Roman','Times-Bold','Times-Italic','Times-BoldItalic','Courier','Courier-Bold'];
+const EX='•‘’“”–—…§',EXB=[149,145,146,147,148,150,151,133,167];
+const code=c=>{const n=c.charCodeAt(0);if(n>=32&&n<127||n>=160&&n<256)return n;const i=EX.indexOf(c);return i<0?0:EXB[i]};
+const idx=c=>{const i=EX.indexOf(c),n=c.charCodeAt(0);return i>=0?95+i:n<127?n-32:95+EX.length+n-160};
+function pen(){const probe=document.createElement('canvas').getContext('2d'),ops=['0.5 0 0 -0.5 0 842 cm'],imgs=[];
+  const rgb=h=>{h=h.slice(1);if(h.length==3)h=h.replace(/./g,'$&$&');return[0,2,4].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(' ')};
+  const info=f=>{const z=+f.match(/(\d+)px/)[1],b=/^700/.test(f)?1:0,base=/mono/i.test(f)?6:/cursive/.test(f)?4:/Georgia/.test(f)?2:0;return{z,f:base+b}};
+  const plainText=t=>Array.from(t).every(code);
+  let path=[];
+  const o={fillStyle:'#000',strokeStyle:'#000',lineWidth:1,font:'400 25px sans-serif',textAlign:'left',textBaseline:'top',ops,imgs,
+    measureText(t){const{z,f}=info(o.font);if(!plainText(t)){probe.font=o.font;return{width:probe.measureText(t).width}}
+      return{width:Array.from(t).reduce((a,c)=>a+(f>5?600:PW[f][idx(c)]),0)*z/1000}},
+    fillText(t,x,y,max){t=String(t);if(!t.trim())return;const{z,f}=info(o.font),real=o.measureText(t).width,wd=max?Math.min(real,max):real;if(o.textAlign=='center')x-=wd/2;
+      if(plainText(t)){const s=Array.from(t).map(c=>{const n=code(c);return n==40||n==41||n==92?'\\'+c:n<127?c:'\\'+n.toString(8)}).join('');
+        ops.push(`BT /F${f} ${z} Tf ${rgb(o.fillStyle)} rg ${(100*wd/real).toFixed(1)} Tz 1 0 0 -1 ${x.toFixed(2)} ${(y+z*.82).toFixed(2)} Tm (${s}) Tj ET`)}
+      else{const S=4,cv=document.createElement('canvas'),bw=real+8,bh=z*1.5;cv.width=Math.ceil(bw*S);cv.height=Math.ceil(bh*S);const c=cv.getContext('2d');
+        c.fillStyle=/^#fff/i.test(o.fillStyle)?'#0a1a3f':'#fff';c.fillRect(0,0,cv.width,cv.height);c.scale(S,S);c.font=o.font;c.textBaseline='top';c.fillStyle=o.fillStyle;c.fillText(t,4,0);
+        imgs.push({w:cv.width,h:cv.height,d:Uint8Array.from(atob(cv.toDataURL('image/jpeg',.95).split(',')[1]),k=>k.charCodeAt(0))});
+        const k=wd/real;ops.push(`q ${(bw*k).toFixed(2)} 0 0 ${-bh} ${(x-4*k).toFixed(2)} ${(y+bh).toFixed(2)} cm /I${imgs.length-1} Do Q`)}},
+    fillRect(x,y,w,h){ops.push(`${rgb(o.fillStyle)} rg ${x} ${y} ${w} ${h} re f`)},
+    strokeRect(x,y,w,h){ops.push(`${rgb(o.strokeStyle)} RG ${o.lineWidth} w ${x} ${y} ${w} ${h} re S`)},
+    beginPath(){path=[]},
+    moveTo(x,y){path.push(`${x.toFixed(2)} ${y.toFixed(2)} m`)},
+    lineTo(x,y){path.push(`${x.toFixed(2)} ${y.toFixed(2)} l`)},
+    arc(x,y,r,a,b){for(let i=0;i<=90;i++){const t=a+(b-a)*i/90;o[path.length?'lineTo':'moveTo'](x+r*Math.cos(t),y+r*Math.sin(t))}},
+    stroke(){ops.push(`${rgb(o.strokeStyle)} RG ${o.lineWidth} w ${path.join(' ')} S`)},
+    fill(){ops.push(`${rgb(o.fillStyle)} rg ${path.join(' ')} f`)}};
+  return o}
+function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let g,y,fam='sans',ink='#17171a',align='left';
   const C={black:'#17171a',blue:'#1d4ed8',navy:'#0a1a3f',green:'#15803d',red:'#c62828',gold:'#a66f00',purple:'#6d28d9',orange:'#c2560c',gray:'#6b6b74'};
   const F={sans:'Roboto,system-ui,sans-serif',serif:'Georgia,"Noto Serif",serif',mono:'"Roboto Mono",monospace',hand:'"Dancing Script","Comic Sans MS",cursive'};
   const P=['#1d3b88','#e5a50a','#15803d','#c62828','#6d28d9','#0e7490','#c2560c','#6b6b74'];
-  const page=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='top';out.push(cv);y=M};
+  const page=()=>{g=pen();out.push(g);y=M};
   const room=h=>{if(y+h>H-M)page()};
   const font=(z,b)=>g.font=`${b?700:400} ${z}px ${F[fam]}`;
   const rich=(s,z,w,bold,color)=>{const lines=[[]];let x=0;
@@ -2096,18 +2124,18 @@ function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let cv,g,y,fam='sa
     for(const l of rich(t,z,w,!!h,ink)){room(z*1.5);if(q){g.fillStyle='#e5a50a';g.fillRect(M,y,6,z*1.5)}draw(l,z,left,y,w,align);y+=z*1.5}
     y+=h?12:4}
   return out}
-function pdfBlob(text){const enc=new TextEncoder(),parts=[],off=[];let len=0;
+function pdfBlob(text){const enc=new TextEncoder(),parts=[],off=[];let len=0,n=2;
   const put=d=>{const b=typeof d=='string'?enc.encode(d):d;parts.push(b);len+=b.length};
-  const obj=(n,head,data)=>{off[n]=len;put(`${n} 0 obj\n${head}\n`);if(data){put('stream\n');put(data);put('\nendstream\n')}put('endobj\n')};
-  const ps=pages(text),kids=ps.map((_,i)=>`${3+i*3} 0 R`).join(' ');
-  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${kids}]/Count ${ps.length}>>`);
-  ps.forEach((cv,i)=>{const n=3+i*3,img=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.9).split(',')[1]),c=>c.charCodeAt(0)),draw='q 595 0 0 842 0 0 cm /I Do Q';
-    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
-    obj(n+1,`<</Length ${draw.length}>>`,draw);
-    obj(n+2,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img)});
-  const x=len,size=3+ps.length*3;put(`xref\n0 ${size}\n0000000000 65535 f \n`);
-  for(let n=1;n<size;n++)put(String(off[n]).padStart(10,'0')+' 00000 n \n');
-  put(`trailer\n<</Size ${size}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  const obj=(id,head,data)=>{off[id]=len;put(`${id} 0 obj\n${head}\n`);if(data!=null){put('stream\n');put(data);put('\nendstream\n')}put('endobj\n')};
+  const ps=pages(text),kids=[];put('%PDF-1.4\n');
+  const fonts=FN.map((name,i)=>{const id=++n;obj(id,`<</Type/Font/Subtype/Type1/BaseFont/${name}/Encoding/WinAnsiEncoding>>`);return`/F${i} ${id} 0 R`}).join('');
+  for(const p of ps){const x=p.imgs.map((m,i)=>{const id=++n;obj(id,`<</Type/XObject/Subtype/Image/Width ${m.w}/Height ${m.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${m.d.length}>>`,m.d);return`/I${i} ${id} 0 R`}).join('');
+    const body=p.ops.join('\n'),c=++n;obj(c,`<</Length ${enc.encode(body).length}>>`,body);
+    const id=++n;kids.push(`${id} 0 R`);obj(id,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<<${fonts}>>/XObject<<${x}>>>>/Contents ${c} 0 R>>`)}
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`);
+  const xr=len;put(`xref\n0 ${n+1}\n0000000000 65535 f \n`);
+  for(let i=1;i<=n;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');
+  put(`trailer\n<</Size ${n+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
   return new Blob(parts,{type:'application/pdf'})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const n=b.dataset.dl,t=b.closest('.dl').querySelector('pre').textContent;
   const a=document.createElement('a');a.href=URL.createObjectURL(/\.pdf$/i.test(n)?pdfBlob(t):new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});
