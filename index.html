@@ -2066,9 +2066,9 @@ function pen(){const probe=document.createElement('canvas').getContext('2d'),ops
       return{width:Array.from(t).reduce((a,c)=>a+(f>5?600:PW[f][idx(c)]),0)*z/1000}},
     fillText(t,x,y,max){t=String(t);if(!t.trim())return;const{z,f}=info(o.font),real=o.measureText(t).width,wd=max?Math.min(real,max):real;if(o.textAlign=='center')x-=wd/2;
       if(plainText(t)){const s=Array.from(t).map(c=>{const n=code(c);return n==40||n==41||n==92?'\\'+c:n<127?c:'\\'+n.toString(8)}).join('');
-        ops.push(`BT /F${f} ${z} Tf ${rgb(o.fillStyle)} rg ${(100*wd/real).toFixed(1)} Tz 1 0 0 -1 ${x.toFixed(2)} ${(y+z*.82).toFixed(2)} Tm (${s}) Tj ET`)}
+        ops.push(`BT /F${f} ${z} Tf ${rgb(o.fillStyle)} rg ${(100*wd/real).toFixed(1)} Tz 1 0 ${o.italic?0.21:0} -1 ${x.toFixed(2)} ${(y+z*.82).toFixed(2)} Tm (${s}) Tj ET`)}
       else{const S=4,cv=document.createElement('canvas'),bw=real+8,bh=z*1.5;cv.width=Math.ceil(bw*S);cv.height=Math.ceil(bh*S);const c=cv.getContext('2d');
-        c.fillStyle=/^#fff/i.test(o.fillStyle)?'#0a1a3f':'#fff';c.fillRect(0,0,cv.width,cv.height);c.scale(S,S);c.font=o.font;c.textBaseline='top';c.fillStyle=o.fillStyle;c.fillText(t,4,0);
+        c.fillStyle=/^#fff/i.test(o.fillStyle)?'#0a1a3f':'#fff';c.fillRect(0,0,cv.width,cv.height);c.scale(S,S);c.font=(o.italic?'italic ':'')+o.font;c.textBaseline='top';c.fillStyle=o.fillStyle;c.fillText(t,4,0);
         imgs.push({w:cv.width,h:cv.height,d:Uint8Array.from(atob(cv.toDataURL('image/jpeg',.95).split(',')[1]),k=>k.charCodeAt(0))});
         const k=wd/real;ops.push(`q ${(bw*k).toFixed(2)} 0 0 ${-bh} ${(x-4*k).toFixed(2)} ${(y+bh).toFixed(2)} cm /I${imgs.length-1} Do Q`)}},
     fillRect(x,y,w,h){ops.push(`${rgb(o.fillStyle)} rg ${x} ${y} ${w} ${h} re f`)},
@@ -2093,14 +2093,20 @@ function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let g,y,fam='sans'
   const page=()=>{g=pen();out.push(g);y=M};
   const room=h=>{if(y+h>H-M)page()};
   const font=(z,b)=>g.font=`${b?700:400} ${z}px ${F[fam]}`;
-  const rich=(s,z,w,bold,color)=>{const lines=[[]];let x=0;
-    for(const p of s.replace(/`/g,'').split(/(\*\*.+?\*\*|\{\w+:[^}]*\})/)){if(!p)continue;let t=p,b=bold,c=color,m;
-      if(m=t.match(/^\{(\w+):([^}]*)\}$/)){c=C[m[1]]||c;t=m[2]}if(m=t.match(/^\*\*(.+)\*\*$/)){b=true;t=m[1]}
+  const MARK=/(\*\*(?=\S).+?\*\*|__(?=[^\s_]).*?[^\s_]__|(?<![\w*])\*(?=[^\s*])(?:\*\*.+?\*\*|[^*])+?(?<!\s)\*(?!\w)|\{\w+:[^}]*\})/;
+  const marks=(s,f)=>s.split(MARK).flatMap((p,i)=>{if(!p)return[];if(!(i%2))return[{...f,t:p}];let m;
+    if(m=p.match(/^\{(\w+):([^}]*)\}$/))return marks(m[2],{...f,c:C[m[1]]||f.c});
+    if(p.startsWith('**'))return marks(p.slice(2,-2),{...f,b:true});
+    if(p.startsWith('__'))return marks(p.slice(2,-2),{...f,u:true});
+    return marks(p.slice(1,-1),{...f,i:true})});
+  const rich=(s,z,w,bold,color,italic)=>{const lines=[[]];let x=0;
+    for(const{t,b,c,i,u}of marks(s.replace(/`/g,''),{b:bold,c:color,i:italic})){
       for(const word of t.split(/(\s+)/)){if(!word)continue;font(z,b);let bits=[word];if(g.measureText(word).width>w)bits=Array.from(word);
-        for(const k of bits){const n=g.measureText(k).width;if(x+n>w&&x){lines.push([]);x=0;if(!k.trim())continue}lines[lines.length-1].push({k,b,c,x,n});x+=n}}}
+        for(const k of bits){const n=g.measureText(k).width;if(x+n>w&&x){lines.push([]);x=0;if(!k.trim())continue}lines[lines.length-1].push({k,b,c,i,u,x,n});x+=n}}}
     return lines};
   const draw=(line,z,left,top,w,al)=>{const last=line[line.length-1],used=last?last.x+last.n:0,off=al=='center'?(w-used)/2:al=='right'?w-used:0;
-    for(const r of line){font(z,r.b);g.fillStyle=r.c;g.fillText(r.k,left+off+r.x,top)}};
+    line.forEach((r,j)=>{font(z,r.b);g.fillStyle=r.c;g.italic=r.i;g.fillText(r.k,left+off+r.x,top);g.italic=false;
+      if(r.u)g.fillRect(left+off+r.x,top+z*1.02,line[j+1]?.u?line[j+1].x-r.x:r.n,2)})};
   const rule=c=>{room(30);g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(M,y+12);g.lineTo(W-M,y+12);g.stroke();g.lineWidth=1;y+=30};
   const chart=(type,title,data)=>{const H0=type=='pie'?Math.max(420,data.length*40+60):430;room(H0+80);y+=20;font(28,true);g.fillStyle=ink;g.fillText(title,M,y);y+=52;
     const max=Math.max(...data.map(d=>d[1]),1),sum=data.reduce((a,d)=>a+d[1],0)||1,base=y+H0-70,step=CW/data.length;
@@ -2128,6 +2134,7 @@ function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let g,y,fam='sans'
         col.forEach((c,x)=>{if(head){g.fillStyle='#0a1a3f';g.fillRect(M+x*w,y,w,k*30+16)}g.strokeStyle='#bbb';g.strokeRect(M+x*w,y,w,k*30+16);c.slice(i,i+k).forEach((l,j)=>draw(l,22,M+x*w+10,y+10+j*30,w-20))});y+=k*30+16;i+=k}
       head=false;continue}
     head=true;
+    if(m=raw.match(/^\s*[*_]*Caption\s*:[*_]*\s*(.*)/i)){for(const l of rich(m[1],21,CW,false,C.gray,true)){room(32);draw(l,21,M,y,CW,'center');y+=32}y+=12;continue}
     const h=raw.match(/^(#{1,6})\s+(.*)/),q=/^>\s?/.test(raw),z=h?(h[1].length==1?42:32):25,t=(h?h[2]:raw.replace(/^\s*[-*]\s+/,'• ').replace(/^>\s?/,''));
     if(!t.trim()){y+=18;continue}
     const left=q?M+24:M,w=q?CW-24:CW;
@@ -2155,10 +2162,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!
   const a=document.createElement('a');a.href=URL.createObjectURL(/\.pdf$/i.test(n)?pdfBlob(t):new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});
 const fixFile=s=>s.replace(/```[ \t]*[a-z]*\s*\n\s*file:[ \t]*/gi,'```file:');
 const md=s=>fixFile(s).split('```').map((p,i)=>{if(!(i%2))return prose(p);const file=p.match(/^file:([^\n]+)\n/);if(file)return fileCard(file[1],p.slice(file[0].length).replace(/\n$/,''));const lang=p.match(/^\w*/)[0],c=p.replace(/^\w*\n/,'').replace(/\n$/,'');return lang=='chart'&&chart(c)||codebox(lang,c)}).join('');
+// jawab poora hone ke baad hi PDF banta hai
+const isDoc=t=>/^\s*#{1,3}\s/.test(t)||t.length>600;
+const cleanDoc=t=>t.replace(/^[ \t]*```.*$/gm,'').replace(/^[ \t]*file:.*$/gm,'').replace(/\[([^\]]+)\]\((https?:[^\s)]+)\)/g,'$1 ($2)').trim();
+const pdfName=(t,q)=>((t.match(/^#{1,3}\s+(.*)/m)?.[1]||q).replace(/\{\w+:([^}]*)\}/g,'$1').replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim().slice(0,50).trim()||'Answer')+'.pdf';
+const body=m=>m.pdf?`<p>✅ Your PDF is ready${m.sec?' · '+m.sec+'s':''}</p>`+fileCard(m.pdf,m.t):md(m.t);
 const persist=()=>save('bf_chats',[...chats].sort((a,b)=>!!b.pin-!!a.pin).slice(0,30));
 const rise=(el,y)=>el.animate([{opacity:0,transform:`translateY(${y}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
 const down=()=>ai.scrollTop=ai.scrollHeight;
-function bubble(m){const d=document.createElement('div');d.className=m.r=='user'?'me':'bot';if(m.r=='user'){const f=m.f||(m.t.length>800?m.t:'');if(f){d.classList.add('has-file');d.append(card(f));if(m.x){const x=document.createElement('div');x.className='tx';x.textContent=m.x;d.append(x)}}else d.textContent=m.t;d.onclick=()=>{const i=cur.m.indexOf(m);if(ctl||i<0||!ask('Edit this message?',cur.m.length-i>2))return;inp.value=f?m.x||'':m.t;clip(f);cur.m.splice(i);render();size();inp.focus()}}else{d.innerHTML=md(m.t);if(m.w?.q)d.prepend(trace(m));d.append(actions(m))}ai.append(d);return d}
+function bubble(m){const d=document.createElement('div');d.className=m.r=='user'?'me':'bot';if(m.r=='user'){const f=m.f||(m.t.length>800?m.t:'');if(f){d.classList.add('has-file');d.append(card(f));if(m.x){const x=document.createElement('div');x.className='tx';x.textContent=m.x;d.append(x)}}else d.textContent=m.t;d.onclick=()=>{const i=cur.m.indexOf(m);if(ctl||i<0||!ask('Edit this message?',cur.m.length-i>2))return;inp.value=f?m.x||'':m.t;clip(f);cur.m.splice(i);render();size();inp.focus()}}else{d.innerHTML=body(m);if(m.w?.q)d.prepend(trace(m));d.append(actions(m))}ai.append(d);return d}
 function render(){hush();ai.innerHTML='';if(cur&&cur.m.length){cur.m.forEach(bubble);down();return}const h=new Date().getHours();ai.innerHTML=`<div class="hello">${incog?'Incognito chat':h<12?'Morning':h<17?'Afternoon':'Evening'}<p>${incog?'This chat won\'t be saved':'What’s on your mind?'}</p></div>`}
 // ---- text to speech: phone ki local awaazein, bhasha script se pehchani jaati hai ----
 const LANG=[['hi-IN',/[\u0900-\u097F]/],['bn-IN',/[\u0980-\u09FF]/],['pa-IN',/[\u0A00-\u0A7F]/],['gu-IN',/[\u0A80-\u0AFF]/],['or-IN',/[\u0B00-\u0B7F]/],['ta-IN',/[\u0B80-\u0BFF]/],['te-IN',/[\u0C00-\u0C7F]/],['kn-IN',/[\u0C80-\u0CFF]/],['ml-IN',/[\u0D00-\u0D7F]/],['ur-PK',/[\u0600-\u06FF]/],['ru-RU',/[\u0400-\u04FF]/],['ja-JP',/[\u3040-\u30FF]/],['ko-KR',/[\uAC00-\uD7AF]/],['zh-CN',/[\u4E00-\u9FFF]/],['th-TH',/[\u0E00-\u0E7F]/],['en-IN',/[A-Za-z\u00C0-\u024F]/]];
@@ -2184,7 +2196,7 @@ function speak(text,b){
   talking=b;b.classList.add('sel');
   const v=document.createElement('div');v.id='voice';v.className='pop';v.innerHTML='<button aria-label="On off"></button><div>'+'<i></i>'.repeat(18)+'</div><button aria-label="Close">'+I('x')+'</button>';
   document.body.append(v);v.firstChild.onclick=()=>{if(v.classList.contains('on')){quiet();state(false)}else play()};v.lastChild.onclick=hush;play()}
-function actions(m){const a=document.createElement('div');a.className='acts';['copy','like','speak'].forEach(n=>{const b=document.createElement('button');b.innerHTML=I(n);b.ariaLabel=n;b.className=n+(n=='like'&&m.liked?' sel':'');b.onclick=()=>{if(n=='copy')copyText(plain(m.t));if(n=='like'){m.liked=b.classList.toggle('sel');persist()}if(n=='speak')speak(plain(m.t),b);if(n=='share')navigator.share?.({text:plain(m.t)}).catch(()=>{});if(n=='redo'&&!ctl&&ask('Jawab dobara banayein?',cur.m.indexOf(m)<cur.m.length-1)){cur.m.splice(cur.m.indexOf(m));render();reply()}};a.append(b)});return a}
+function actions(m){const a=document.createElement('div');a.className='acts';(m.fail?['redo']:['copy','like','speak']).forEach(n=>{const b=document.createElement('button');b.innerHTML=I(n);b.ariaLabel=n;b.className=n+(n=='like'&&m.liked?' sel':'');b.onclick=()=>{if(n=='copy')copyText(plain(m.t));if(n=='like'){m.liked=b.classList.toggle('sel');persist()}if(n=='speak')speak(plain(m.t),b);if(n=='share')navigator.share?.({text:plain(m.t)}).catch(()=>{});if(n=='redo'&&!ctl&&ask('Jawab dobara banayein?',cur.m.indexOf(m)<cur.m.length-1)){cur.m.splice(cur.m.indexOf(m));render();reply()}};a.append(b)});return a}
 function size(){inp.style.height='26px';const h=Math.min(Math.max(inp.scrollHeight,26),130);inp.style.height=h+'px';box.style.height=box.classList.contains('on')?h+82+'px':'';box.classList.toggle('typed',!!inp.value);send.classList.toggle('show',!!(inp.value.trim()||pasted||ctl));send.innerHTML=I(ctl?'stop':'up')}
 inp.oninput=size;
 send.onpointerdown=e=>e.preventDefault();
@@ -2228,20 +2240,29 @@ ctl=new AbortController();size();
 const chat=cur,sig=ctl.signal,m={r:'model',t:''},el=document.createElement('div');el.className='bot';el.innerHTML='<div class="trace"><i class="dots"></i><span class="think"></span><small></small></div><div></div>';ai.append(el);rise(el,14);down();
 let shown=0,done=false;const start=Date.now();thought='';
 const q=chat.m[chat.m.length-1].t,head=el.firstChild,out=el.lastChild;
-const tick=()=>{const big=isBig(q,m.t);head.style.display=!big&&m.t?'none':'';head.children[1].textContent=stage(q,m.t);head.children[2].textContent=big?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
-const type=new Promise(res=>{(function step(){const ready=Date.now()-start>900;if(ready&&shown<m.t.length){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown+=Math.ceil((m.t.length-shown)/20);out.innerHTML=md(m.t.slice(0,shown));if(near)down()}if(sig.aborted||done&&ready&&shown>=m.t.length)res();else requestAnimationFrame(step)})()});
+let finish='',sawDone=false;
+const tick=()=>{const big=isBig(q,m.t);head.style.display=cfg.key&&!big&&m.t?'none':'';head.children[1].textContent=!cfg.key&&isDoc(m.t)?say(q,'Preparing your PDF…','PDF तैयार हो रहा है…','PDF taiyaar ho raha hai…'):stage(q,cfg.key?m.t:'');head.children[2].textContent=big||!cfg.key?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
+const type=new Promise(res=>{(function step(){const ready=Date.now()-start>900;if(!cfg.key){if(sig.aborted||done)res();else requestAnimationFrame(step);return}if(ready&&shown<m.t.length){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown+=Math.ceil((m.t.length-shown)/20);out.innerHTML=md(m.t.slice(0,shown));if(near)down()}if(sig.aborted||done&&ready&&shown>=m.t.length)res();else requestAnimationFrame(step)})()});
 try{
 if(cfg.key&&!cfg.model)m.t='First, choose a model with **Change model** in the 3 dots above.';
-else{const[url,h,body]=request(chat.m.filter(x=>x.t));
+else{const[url,h,body]=request(chat.m.filter(x=>x.t&&!x.fail));
 if(!cfg.key)h.Authorization='Bearer '+await parent.askToken();
 const r=await fetch(url,{method:'POST',signal:sig,headers:h,body:JSON.stringify(body)});
 if(!r.ok){const j=await r.json().catch(()=>null);throw Error(j?.error?.message||'HTTP '+r.status)}
 const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
-for(;;){const{value,done:end}=await rd.read();if(end)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();for(const l of lines){const d=l.slice(5).trim();if(l.startsWith('data:')&&d&&d!='[DONE]')m.t+=piece(JSON.parse(d))}}}
+const feed=l=>{if(!l.startsWith('data:'))return;const d=l.slice(5).trim();if(d=='[DONE]'){sawDone=true;return}if(!d)return;const j=JSON.parse(d);finish=j.choices?.[0]?.finish_reason||finish;m.t+=piece(j)};
+for(;;){const{value,done:end}=await rd.read();if(end)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();lines.forEach(feed)}
+feed(buf)}
 }catch(e){if(e.name!='AbortError')m.t+='\n⚠️ '+(e.message=='Failed to fetch'?'Couldn\'t connect. Check your internet and Base URL. Some providers block direct calls from the browser.':e.message)}
 done=true;await type;clearInterval(timer);
 if(sig.aborted)m.t=m.t.slice(0,shown)||'Ruk gaya.';
-ctl=null;if(isBig(q,m.t)&&cfg.key)m.w={q:q.slice(0,200),s:steps(q,m.t),sec:Math.max(1,Math.round((Date.now()-start)/1000))};if(!cfg.key)m.t=fixFile(m.t).replace(/^\s*file:[^\n]+\.pdf\s*\n/i,x=>'```'+x.trim()+'\n');if(!cfg.key&&!sig.aborted&&m.t.length>500&&!m.t.includes('```file:')&&!m.t.includes('⚠️'))m.t='```file:Answer.pdf\n'+m.t.replace(/```\w*/g,'')+'\n```';chat.m.push(m);persist();if(el.isConnected){el.innerHTML=md(m.t);if(m.w)el.prepend(trace(m));el.append(actions(m))}size()}
+ctl=null;if(isBig(q,m.t)&&cfg.key)m.w={q:q.slice(0,200),s:steps(q,m.t),sec:Math.max(1,Math.round((Date.now()-start)/1000))};if(!cfg.key){
+const complete=!sig.aborted&&(finish=='stop'||(!finish&&sawDone));
+if(sig.aborted)m.fail=true;
+else if(!complete||!m.t.trim()){m.fail=true;const why=m.t.match(/⚠️.*$/)?.[0];m.t=(why?why+'\n\n':'')+say(q,'The answer did not finish, so no PDF was made. Tap retry.','जवाब पूरा नहीं आया, इसलिए PDF नहीं बनाया। Retry दबाएँ।','Jawab poora nahi aaya, isliye PDF nahi banaya. Retry dabayein.')}
+else if(isDoc(m.t)){m.t=cleanDoc(m.t);m.pdf=pdfName(m.t,q);m.sec=Math.max(1,Math.round((Date.now()-start)/1000))}
+}
+chat.m.push(m);persist();if(el.isConnected){el.innerHTML=body(m);if(m.w)el.prepend(trace(m));el.append(actions(m))}size()}
 
 // ---- menu, settings ----
 const close=()=>pill.classList.remove('open');
