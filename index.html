@@ -628,7 +628,6 @@ body:not(.locked){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 #ask iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 html:has(#ask.open){overflow:hidden}
 </style>
-<style>body.checking:before{content:'Loading Fight For SNLCians\2026';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#020b22;color:#fff;font:600 17px system-ui,sans-serif;z-index:100}</style>
 </head>
 
 <body class='locked checking'>
@@ -1844,7 +1843,7 @@ $('rg-pass').placeholder='Min 8 chars';$('rg-pass2').placeholder='Repeat';$('rg-
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
-<title>BotFactory AI</title>
+<title>Fight For SNLCians AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--gl:#ffffff1f;--bg:#000;--t:#f4f4f6;--m:#9b9ba3;--s:#1e1e21;--s2:#2a2a2e;--l:#ffffff1c;--a:#8e8e96;--e:cubic-bezier(.2,.8,.2,1)}
@@ -2013,7 +2012,7 @@ body.inc #box{border-color:transparent}
 .tw{overscroll-behavior-x:contain}
 .dl{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid var(--l);border-radius:20px;background:var(--s);white-space:normal}
 .dl span{flex:1;min-width:0;overflow-wrap:anywhere}.dl small{display:block;color:var(--m)}.dl button{padding:9px 16px;border-radius:18px;background:var(--t);color:var(--bg);font-weight:500}
-</style></head><body>
+</style><style>#okey,#omod{display:none!important}</style></head><body>
 <div id="app">
 <header><button class="cap" id="menu" aria-label="Chats"></button>
 <div class="cap" id="pill"><div id="icons"><button id="inc" aria-label="Incognito chat"></button><button id="more" aria-label="More"></button></div>
@@ -2033,7 +2032,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 // [naam, base URL, key ki shuruaat]
 const PR={gemini:['Google Gemini','https://generativelanguage.googleapis.com/v1beta',/^(AIza|AQ\.)/],openai:['OpenAI (ChatGPT)','https://api.openai.com/v1'],anthropic:['Anthropic (Claude)','https://api.anthropic.com/v1',/^sk-ant-/],xai:['xAI (Grok)','https://api.x.ai/v1',/^xai-/],groq:['Groq','https://api.groq.com/openai/v1',/^gsk_/],nvidia:['NVIDIA','https://integrate.api.nvidia.com/v1',/^nvapi-/],openrouter:['OpenRouter','https://openrouter.ai/api/v1',/^sk-or-/],deepseek:['DeepSeek','https://api.deepseek.com/v1'],mistral:['Mistral','https://api.mistral.ai/v1'],together:['Together AI','https://api.together.xyz/v1'],custom:['Other (OpenAI compatible)','']};
-let cfg=load('bf_cfg',{p:'gemini',key:'',base:'',model:'gemini-3.8-flash'});
+let cfg=load('bf_cfg',{p:'gemini',key:'',base:'',model:'gemini-3.8-flash'});cfg.key='';
 let chats=load('bf_chats',[]),cur=null,ctl=null,incog=false;
 const ai=$('ai'),inp=$('in'),box=$('box'),send=$('send'),pill=$('pill');
 $('menu').innerHTML=I('menu');$('inc').innerHTML=I('incog');$('more').innerHTML=I('more');
@@ -2052,22 +2051,49 @@ function prose(t,safe){let h='',list='',rows=[],quote=[];
     else{flush();if(/^\s*(-{3,}|\*{3,})\s*$/.test(l))h+='<hr>';else if(m=l.match(/^#{1,6}\s+(.*)/))h+=`<h4>${inline(m[1])}</h4>`;else if(l.trim())h+=`<p>${inline(l)}</p>`}}
   flush();return h}
 const fileCard=(n,c)=>{n=n.trim().replace(/[\\\/:*?"<>|]/g,'_');return`<div class="dl"><span><b>${esc(n)}</b><small>${esc((n.split('.').pop()||'').toUpperCase())} file</small></span><button data-dl="${esc(n)}">Download</button><pre hidden>${esc(c)}</pre></div>`};
-function pages(text){const W=1190,H=1684,M=90,out=[];let cv,g,y;
+function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let cv,g,y,fam='sans',ink='#17171a',align='left';
+  const C={black:'#17171a',blue:'#1d4ed8',navy:'#0a1a3f',green:'#15803d',red:'#c62828',gold:'#a66f00',purple:'#6d28d9',orange:'#c2560c',gray:'#6b6b74'};
+  const F={sans:'Roboto,system-ui,sans-serif',serif:'Georgia,"Noto Serif",serif',mono:'"Roboto Mono",monospace',hand:'"Dancing Script","Comic Sans MS",cursive'};
+  const P=['#1d3b88','#e5a50a','#15803d','#c62828','#6d28d9','#0e7490','#c2560c','#6b6b74'];
   const page=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textBaseline='top';out.push(cv);y=M};
-  const font=(z,b)=>g.font=`${b?700:400} ${z}px Roboto,system-ui,sans-serif`;
-  const wrap=(t,w)=>{const a=[];let l='';for(const word of t.split(' ')){const n=l?l+' '+word:word;if(g.measureText(n).width<=w){l=n;continue}if(l)a.push(l);l='';for(const ch of word){if(g.measureText(l+ch).width>w){a.push(l);l=''}l+=ch}}a.push(l);return a};
-  const clean=t=>plain(t).replace(/\*\*|`/g,'');
-  page();
-  for(const raw of text.split('\n')){
+  const room=h=>{if(y+h>H-M)page()};
+  const font=(z,b)=>g.font=`${b?700:400} ${z}px ${F[fam]}`;
+  const rich=(s,z,w,bold,color)=>{const lines=[[]];let x=0;
+    for(const p of s.replace(/`/g,'').split(/(\*\*.+?\*\*|\{\w+:[^}]*\})/)){if(!p)continue;let t=p,b=bold,c=color,m;
+      if(m=t.match(/^\{(\w+):([^}]*)\}$/)){c=C[m[1]]||c;t=m[2]}if(m=t.match(/^\*\*(.+)\*\*$/)){b=true;t=m[1]}
+      for(const word of t.split(/(\s+)/)){if(!word)continue;font(z,b);let bits=[word];if(g.measureText(word).width>w)bits=Array.from(word);
+        for(const k of bits){const n=g.measureText(k).width;if(x+n>w&&x){lines.push([]);x=0;if(!k.trim())continue}lines[lines.length-1].push({k,b,c,x,n});x+=n}}}
+    return lines};
+  const draw=(line,z,left,top,w,al)=>{const last=line[line.length-1],used=last?last.x+last.n:0,off=al=='center'?(w-used)/2:al=='right'?w-used:0;
+    for(const r of line){font(z,r.b);g.fillStyle=r.c;g.fillText(r.k,left+off+r.x,top)}};
+  const rule=c=>{room(30);g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(M,y+12);g.lineTo(W-M,y+12);g.stroke();g.lineWidth=1;y+=30};
+  const chart=(type,title,data)=>{const H0=type=='pie'?Math.max(420,data.length*40+60):430;room(H0+80);y+=20;font(28,true);g.fillStyle=ink;g.fillText(title,M,y);y+=52;
+    const max=Math.max(...data.map(d=>d[1]),1),sum=data.reduce((a,d)=>a+d[1],0)||1,base=y+H0-70,step=CW/data.length;
+    const label=(t,x,yy,w)=>{font(20);g.fillStyle='#333';g.textAlign='center';g.fillText(t,x,yy,w);g.textAlign='left'};
+    if(type=='pie'){let a=-Math.PI/2;data.forEach((d,i)=>{const b=a+d[1]/sum*Math.PI*2;g.fillStyle=P[i%8];g.beginPath();g.moveTo(M+200,y+190);g.arc(M+200,y+190,185,a,b);g.fill();a=b;
+        g.fillRect(M+450,y+20+i*40,24,24);font(23);g.fillStyle='#222';g.fillText(`${d[0]}: ${d[1]} (${Math.round(d[1]/sum*100)}%)`,M+488,y+20+i*40,CW-488)})}
+    else{const pts=data.map((d,i)=>[M+step*i+step/2,base-d[1]/max*(H0-120),d]);
+      g.strokeStyle='#bbb';g.beginPath();g.moveTo(M,base);g.lineTo(W-M,base);g.stroke();
+      if(type=='line'){g.strokeStyle=P[0];g.lineWidth=4;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.lineWidth=1}
+      pts.forEach(([x,yy,d],i)=>{g.fillStyle=P[type=='line'?0:i%8];if(type=='line'){g.beginPath();g.arc(x,yy,7,0,7);g.fill()}else g.fillRect(x-Math.min(step*.6,110)/2,yy,Math.min(step*.6,110),base-yy);
+        label(d[1],x,yy-34,step-6);label(d[0],x,base+12,step-6)})}
+    y+=H0};
+  page();let head=true;
+  for(const raw of text.split('\n')){let m;
+    if(m=raw.match(/^::(font|color|align)\s+(\w+)/)){if(m[1]=='font'&&F[m[2]])fam=m[2];else if(m[1]=='color'&&C[m[2]])ink=C[m[2]];else if(m[1]=='align')align=m[2];continue}
+    if(raw.trim()=='::page'){page();continue}
+    if(m=raw.match(/^::chart\s+(bar|line|pie)\s+([^|]*)\|(.*)/)){const d=m[3].split(';').map(s=>{const i=s.lastIndexOf('=');return[s.slice(0,i).trim(),Math.max(0,parseFloat(s.slice(i+1))||0)]}).filter(a=>a[0]);if(d.length)chart(m[1],m[2].trim(),d.slice(0,12));continue}
+    if(m=raw.match(/^(---|===)\s*(\w*)\s*$/)){rule(C[m[2]]||'#c9c9d1');continue}
     if(/^\s*\|.*\|\s*$/.test(raw)){if(/^[\s|:-]+$/.test(raw))continue;
-      const cells=raw.trim().slice(1,-1).split('|'),w=(W-2*M)/cells.length;font(22);
-      const col=cells.map(c=>wrap(clean(c.trim()),w-20)),n=Math.max(...col.map(c=>c.length));
-      let i=0;while(i<n){if(y+46>H-M){page();font(22)}const k=Math.min(n-i,Math.floor((H-M-y-16)/30));
-        col.forEach((c,x)=>{g.strokeStyle='#bbb';g.strokeRect(M+x*w,y,w,k*30+16);g.fillStyle='#111';c.slice(i,i+k).forEach((l,j)=>g.fillText(l,M+x*w+10,y+10+j*30))});y+=k*30+16;i+=k}
-      continue}
-    const h=raw.match(/^(#{1,6})\s+(.*)/),z=h?(h[1].length==1?40:32):25,t=clean(h?h[2]:raw.replace(/^\s*[-*]\s+/,'• ').replace(/^>\s?/,''));
-    if(!t.trim()){y+=18;continue}font(z,h);
-    for(const l of wrap(t,W-2*M)){if(y+z*1.5>H-M){page();font(z,h)}g.fillStyle='#111';g.fillText(l,M,y);y+=z*1.5}
+      const cells=raw.trim().slice(1,-1).split('|'),w=CW/cells.length,col=cells.map(c=>rich(c.trim(),22,w-20,head,head?'#fff':ink)),n=Math.max(...col.map(c=>c.length));
+      for(let i=0;i<n;){room(46);const k=Math.min(n-i,Math.max(1,Math.floor((H-M-y-16)/30)));
+        col.forEach((c,x)=>{if(head){g.fillStyle='#0a1a3f';g.fillRect(M+x*w,y,w,k*30+16)}g.strokeStyle='#bbb';g.strokeRect(M+x*w,y,w,k*30+16);c.slice(i,i+k).forEach((l,j)=>draw(l,22,M+x*w+10,y+10+j*30,w-20))});y+=k*30+16;i+=k}
+      head=false;continue}
+    head=true;
+    const h=raw.match(/^(#{1,6})\s+(.*)/),q=/^>\s?/.test(raw),z=h?(h[1].length==1?42:32):25,t=(h?h[2]:raw.replace(/^\s*[-*]\s+/,'• ').replace(/^>\s?/,''));
+    if(!t.trim()){y+=18;continue}
+    const left=q?M+24:M,w=q?CW-24:CW;
+    for(const l of rich(t,z,w,!!h,ink)){room(z*1.5);if(q){g.fillStyle='#e5a50a';g.fillRect(M,y,6,z*1.5)}draw(l,z,left,y,w,align);y+=z*1.5}
     y+=h?12:4}
   return out}
 function pdfBlob(text){const enc=new TextEncoder(),parts=[],off=[];let len=0;
@@ -2124,7 +2150,7 @@ send.onclick=()=>{if(ctl)return ctl.abort();const x=inp.value.trim(),f=pasted,t=
 // ---- AI providers ----
 function headers(){const k=cfg.key;if(cfg.p=='gemini')return{'x-goog-api-key':k};if(cfg.p=='anthropic')return{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};return{Authorization:'Bearer '+k}}
 const base=()=>(cfg.p=='custom'?cfg.base:PR[cfg.p][1]).replace(/\/+$/,'');
-const SYS="You are BotFactory AI, a professional assistant. Reply in the user's language and script. For greetings and small talk answer in one or two short lines. For tasks, give a polished answer: short headings, lists, and tables where useful. Put all code in fenced blocks with a language tag (use tpy for Telebot Creator code). To draw a bar chart, use a fenced block tagged chart containing JSON {\"title\":\"\",\"labels\":[],\"values\":[]}. Never invent chart data. Write programming code only when the user asks for code. You CAN create downloadable files: when the user asks for a PDF or any file, never give a script; output a fenced block whose first line is ```file:name.ext followed by the file's actual content. For .pdf write the document text in simple markdown (headings, lists, tables); the app turns it into a PDF. Other text formats (txt, md, csv, html, json, py, js) are saved exactly as written. Do not use ``` inside a file block. Word, Excel, image and zip files are not supported. Make longer answers look well designed: clear headings, **bold** key terms (never italics, and no * characters except for bold or a real literal asterisk), > callouts, --- dividers, tables, and a few fitting emoji. You may colour a few words with {blue:text}, {green:text} (success, good) or {red:text} (warning, error). Use colour only occasionally, never in every reply, and never inside code.";
+const SYS="You are Fight For SNLCians AI, a professional assistant. Reply in the user's language and script. For greetings and small talk answer in one or two short lines. For tasks, give a polished answer: short headings, lists, and tables where useful. Put all code in fenced blocks with a language tag (use tpy for Telebot Creator code). To draw a bar chart, use a fenced block tagged chart containing JSON {\"title\":\"\",\"labels\":[],\"values\":[]}. Never invent chart data. Write programming code only when the user asks for code. You CAN create downloadable files: when the user asks for a PDF or any file, never give a script; output a fenced block whose first line is ```file:name.ext followed by the file's actual content. For .pdf write the document text in simple markdown (headings, lists, tables); the app turns it into a PDF. Other text formats (txt, md, csv, html, json, py, js) are saved exactly as written. Do not use ``` inside a file block. Word, Excel, image and zip files are not supported. Make longer answers look well designed: clear headings, **bold** key terms (never italics, and no * characters except for bold or a real literal asterisk), > callouts, --- dividers, tables, and a few fitting emoji. You may colour a few words with {blue:text}, {green:text} (success, good) or {red:text} (warning, error). Use colour only occasionally, never in every reply, and never inside code.";
 function request(msgs){if(!cfg.key)return['/api/chat',{'Content-Type':'application/json'},{messages:msgs.map(m=>({role:m.r=='user'?'user':'assistant',content:m.t}))}];const h={'Content-Type':'application/json',...headers()};
 if(cfg.p=='gemini')return[`${base()}/models/${cfg.model}:streamGenerateContent?alt=sse`,h,{systemInstruction:{parts:[{text:SYS}]},contents:msgs.map(m=>({role:m.r,parts:[{text:m.t}]}))}];
 const messages=msgs.map(m=>({role:m.r=='user'?'user':'assistant',content:m.t}));
@@ -2215,7 +2241,7 @@ function act(kind){const set=[...picked].filter(c=>!(ctl&&c==cur));if(!set.lengt
   else{const on=!set.every(c=>c[kind]);set.forEach(c=>c[kind]=on)}
   if(kind=='bin'&&set.includes(cur)){cur=null;render()}persist();pick(false)}
 function top_(){const t=$('top');t.innerHTML='';
-  if(!picking){t.innerHTML='<h1>BotFactory AI</h1>';return}
+  if(!picking){t.innerHTML='<h1>Fight For SNLCians AI</h1>';return}
   const n=document.createElement('b');n.textContent=picked.size+' selected';t.append(btn('x','Close',()=>pick(false)),n,btn('pin','Pin',()=>act('pin')),btn('arc','Archive',()=>act('arc')),btn('bin','Delete',()=>act('bin'),'red'));
   [...t.querySelectorAll('button')].slice(1).forEach(b=>b.disabled=!picked.size)}
 function drawList(quiet){unhold();$('drawer').classList.toggle('picking',picking);top_();
