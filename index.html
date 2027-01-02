@@ -627,7 +627,7 @@ body:not(.locked){padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 #ask.open{display:flex}
 #ask header{display:flex;align-items:center;gap:6px;padding:env(safe-area-inset-top,0px) 8px 0;color:#fff}
 #ask header button{width:44px;height:46px;border:0;background:none;color:#fff;font-size:30px;line-height:1}
-#ask iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
+#ask iframe{flex:1;width:100%;min-height:0;border:0;background:#020b22}
 html:has(#ask.open){overflow:hidden}
 </style>
 </head>
@@ -2070,13 +2070,38 @@ body.inc #box{border-color:transparent}
 .pdfpv canvas{display:block;width:100%}
 #viewer .pages{flex:1;overflow:auto;padding:10px;touch-action:pan-y;border:0;display:block}#viewer .pages canvas{display:block;width:100%;margin-bottom:10px;background:#fff;border-radius:8px}
 </style>
+<style id="skin">
+:root[data-theme=dark]{color-scheme:dark;--bg:#020b22;--s:#0a1a3f;--s2:#152c66;--t:#f4f6ff;--m:#9aa6c8;--l:#ffffff1f;--a:#f5bd1f;--gl:#ffffff14}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f6fb;--s:#ffffff;--s2:#e4e9f8;--t:#0a1a3f;--m:#5d6786;--l:#0a1a3f1f;--a:#a87700;--gl:#0a1a3f0a}
+:root[data-theme=dark] .c-blue{color:#7fb0ff}:root[data-theme=dark] .c-green{color:#4ade80}:root[data-theme=dark] .c-red{color:#f87171}
+:root[data-theme=light] .c-blue{color:#1d4ed8}:root[data-theme=light] .c-green{color:#15803d}:root[data-theme=light] .c-red{color:#c62828}
+#send{background:#f5bd1f;color:#020b22}
+#menu,#menu:active{background:var(--s);box-shadow:none}#menu svg{width:22px;height:22px;stroke-width:1.8}
+/* theme button: sirf transform aur opacity, isliye halke phone par bhi smooth */
+#theme{position:relative;width:46px;height:46px;border-radius:23px}
+#theme svg{position:absolute;left:12px;top:12px;transition:transform .45s var(--e),opacity .3s}
+#theme .moon,:root[data-theme=light] #theme .sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+#theme .sun{opacity:1;transform:none}:root[data-theme=light] #theme .moon{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:ease}
+/* type bar aur alag gol mic */
+#box{margin-right:64px;transition:height .28s var(--e),border-radius .28s var(--e),margin .28s var(--e)}
+#box.rec{margin-right:0}
+#in{left:20px;width:calc(100% - 72px)}#box.on #in{left:20px;width:calc(100% - 40px)}
+#chip{left:8px}#modes{left:20px}
+#mic{position:absolute;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:28px;display:grid;place-items:center;background:var(--s);border:1px solid var(--l);transition:transform .25s var(--e),opacity .2s}
+#mic svg{width:26px;height:26px}#mic .cap-fill{fill:currentColor}
+#mic:active{transform:scale(.9)}
+#box.rec~#mic{opacity:0;transform:scale(.5);pointer-events:none}
+#drawer{box-shadow:none}.draw #drawer{box-shadow:8px 0 32px #00000040}
+#pill.open{height:54px;border-radius:27px}#opts button{height:52px}
+</style>
 </head><body>
 <div id="app">
 <header><button class="cap" id="menu" aria-label="Chats"></button>
-<div class="cap" id="pill"><div id="icons"><button id="inc" aria-label="Incognito chat"></button><button id="more" aria-label="More"></button></div>
+<div class="cap" id="pill"><div id="icons"><button id="theme" aria-label="Switch theme"></button><button id="more" aria-label="More"></button></div>
 <div id="opts"><button id="okey">Use your own API key</button><button id="omod">Change model</button><button id="del">Delete this chat</button></div></div></header>
 <section id="ai"></section>
-<div id="bar"><div class="cap" id="modes"></div><div class="cap" id="box"><textarea id="in" rows="1" aria-label="Ask anything"></textarea><span id="ph">Ask anything</span><div id="live" aria-live="polite"></div><button id="plus" aria-label="Add photos"></button><button id="chip" aria-label="Mode"></button><button id="send" aria-label="Send"></button><button id="mic" aria-label="Voice typing"></button><button id="vx" aria-label="Cancel voice typing"></button><button id="vlang" aria-label="Voice language"></button><canvas id="wave"></canvas><span id="vwait">Transcribing…</span><button id="vstop" aria-label="Stop voice typing"></button></div><input type="file" id="pick" accept="image/*" multiple hidden></div>
+<div id="bar"><div class="cap" id="modes"></div><div class="cap" id="box"><textarea id="in" rows="1" aria-label="Ask anything"></textarea><span id="ph">Ask anything</span><div id="live" aria-live="polite"></div><button id="chip" aria-label="Mode"></button><button id="send" aria-label="Send"></button><button id="vx" aria-label="Cancel voice typing"></button><button id="vlang" aria-label="Voice language"></button><canvas id="wave"></canvas><span id="vwait">Transcribing…</span><button id="vstop" aria-label="Stop voice typing"></button></div><button id="mic" aria-label="Voice typing"></button></div>
 </div>
 <div id="shade"></div>
 <aside id="drawer"><div id="top"></div><div id="sub"></div><div id="list"></div><button id="new" aria-label="New chat"></button></aside>
@@ -2084,6 +2109,8 @@ body.inc #box{border-color:transparent}
 <dialog class="cap" id="dmod"><b>Change model</b><input class="f" id="model" placeholder="Type a model ID"><div id="models"></div><button class="go" id="msave">Save</button></dialog>
 <script>
 const $=id=>document.getElementById(id);
+let theme='dark';try{theme=JSON.parse(localStorage.getItem('bf_theme'))||'dark'}catch{}
+document.documentElement.dataset.theme=theme;
 const P={menu:'M4 8h16M4 16h10',incog:'M3 11h18M6 11l1.7-6.3c.2-.6.8-.9 1.4-.7 1.9.8 3.9.8 5.8 0 .6-.2 1.2.1 1.4.7L18 11M7.5 20a2.8 2.8 0 100-5.6 2.8 2.8 0 000 5.6zM16.5 20a2.8 2.8 0 100-5.6 2.8 2.8 0 000 5.6zM10.3 16.7c1-.8 2.4-.8 3.4 0',more:'M12 5h.01M12 12h.01M12 19h.01',up:'M12 19V5M6 11l6-6 6 6',stop:'M8 8h8v8H8z',copy:'M11 8h6a3 3 0 013 3v6a3 3 0 01-3 3h-6a3 3 0 01-3-3v-6a3 3 0 013-3zM16 8V7a3 3 0 00-3-3H7a3 3 0 00-3 3v6a3 3 0 003 3h1',like:'M12 20S3.5 15 3.5 9A4.5 4.5 0 0112 6.8 4.5 4.5 0 0120.500 9c0 6-8.500 11-8.500 11z',speak:'M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2',pin:'M4 8l4.500 3L12 5l3.500 6L20 8l-1.500 10h-13z',bin:'M4 7h16M10 3h4M6 7l1 13h10l1-13',x:'M6 6l12 12M18 6L6 18',play:'M8 5l11 7-11 7z',pause:'M8 5v14M16 5v14',share:'M12 15V3M8 7l4-4 4 4M5 12v9h14v-9',plus:'M12 5v14M5 12h14',mic:'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zM5.5 11a6.5 6.5 0 0013 0M12 17.5V21',redo:'M20 11a8 8 0 10-2 6M20 4v7h-7'};
 const I=n=>`<svg viewBox="0 0 24 24"><path d="${P[n]}"/></svg>`;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -2095,7 +2122,10 @@ const UID=parent.askUid?.()||'guest',CK='bf_chats:'+UID;
 if(load('bf_chats',null)&&UID!='guest'){if(!load(CK,null))save(CK,load('bf_chats',[]));try{localStorage.removeItem('bf_chats')}catch{}}
 let chats=load(CK,[]),cur=null,ctl=null,incog=false;
 const ai=$('ai'),inp=$('in'),box=$('box'),send=$('send'),pill=$('pill');
-$('plus').innerHTML=I('plus');$('mic').innerHTML=I('mic');$('vx').innerHTML=I('x');$('vstop').innerHTML=I('stop');$('menu').innerHTML=I('menu');$('inc').innerHTML=I('incog');$('more').innerHTML=I('more');
+$('mic').innerHTML='<svg viewBox="0 0 24 24"><rect class="cap-fill" x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>';$('vx').innerHTML=I('x');$('vstop').innerHTML=I('stop');$('menu').innerHTML=I('menu');$('more').innerHTML=I('more');
+$('theme').innerHTML='<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.300v2.2M2.5 12h2.2M19.300 12h2.2M5.3 5.3l1.6 1.6M17.100 17.100l1.6 1.6M18.700 5.3l-1.6 1.6M6.9 17.100l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.500a8.500 8.500 0 1 0 10.700 10.700z"/></svg>';
+$('theme').onclick=()=>{theme=theme=='dark'?'light':'dark';save('bf_theme',theme);const apply=()=>document.documentElement.dataset.theme=theme;
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(apply);else apply()};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const studio=s=>s.replace(/^::box\s+([^|\n]*)\|(.*)$/gm,'> **$1** $2').replace(/^::flow\s+(.*)$/gm,(_,a)=>a.split('>').map(x=>x.trim()).join(' → ')).replace(/^::.*$/gm,'');
 const plain=s=>studio(s).replace(/\{(?:blue|green|red):([^{}]*)\}/g,'$1');
@@ -2354,8 +2384,7 @@ $('msave').onclick=()=>{cfg.model=$('model').value.trim();save('bf_cfg',cfg);$('
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target==d)d.close()});
 
 function fresh(){if(ctl)return;cur=null;document.body.classList.remove('draw');render()}
-const setInc=v=>{incog=v;document.body.classList.toggle('inc',v);$('inc').classList.toggle('sel',v)};
-$('inc').onclick=()=>{if(ctl)return;setInc(!incog);fresh();ring(incog)};
+const setInc=v=>{incog=v;document.body.classList.toggle('inc',v)};
 $('new').onclick=()=>{if(ctl)return;setInc(false);fresh()};
 $('del').onclick=()=>{close();if(ctl||!cur||!ask('Delete this chat?',true))return;chats=chats.filter(c=>c!=cur);persist();fresh()};
 Object.assign(P,{compose:'M11 4H7a4 4 0 00-4 4v9a4 4 0 004 4h9a4 4 0 004-4v-4M18.5 2.8a2.1 2.1 0 013 3L13 14.3l-4 1 1-4z',filter:'M4 7h16M7 12h10M10 17h4',arc:'M4 8h16v11H4zM3 4h18v4H3zM10 12h4',tick:'M4 6l2 2 3-4M4 16l2 2 3-4M13 6h7M13 16h7',edit:'M12 20h9M16.500 3.500a2.1 2.1 0 013 3L7 19l-4 1 1-4z'});
@@ -2428,54 +2457,10 @@ const height=()=>Math.min(innerHeight,document.documentElement.clientHeight,wind
 let low=height();
 setInterval(()=>{const h=height();low=Math.min(low,h);if(h-low>80){low=h;menu.classList.remove('open');inp.blur();grow()}},150);
 box.onclick=e=>{if(e.target==box)inp.focus()};
-// ---- incognito ON: dashes run once around Ask anything capsule, then become a solid line ----
-let ringS=null,ringR=null,ringO=null,ringDone=false;
-function ringPat(P){const n=Math.max(1,Math.round(P/26)),u=P/n;return `${u*18/26} ${u*8/26}`}
-function ringGeo(){
-  const box=$('box'),w=box.offsetWidth-1.8,h=box.offsetHeight-1.8;
-  const r=Math.max(0,Math.min(parseFloat(getComputedStyle(box).borderTopLeftRadius)-.9,h/2,w/2));
-  ringR.setAttribute('x',.9);ringR.setAttribute('y',.9);ringR.setAttribute('width',w);ringR.setAttribute('height',h);ringR.setAttribute('rx',r);
-  return 2*(w+h)-(8-2*Math.PI)*r;
-}
-function ringOff(){ringO?.disconnect();ringS?.remove();ringS=ringR=ringO=null;ringDone=false}
-function ring(on){
-  ringOff();
-  if(!on)return;
-  const NS='http://www.w3.org/2000/svg';
-  ringS=document.createElementNS(NS,'svg');ringS.id='ring';
-  ringR=document.createElementNS(NS,'rect');
-  ringR.style.stroke='var(--a)';
-  ringR.setAttribute('fill','none');ringR.setAttribute('stroke-width','1.8');ringR.setAttribute('stroke-linecap','round');
-  ringS.append(ringR);$('box').append(ringS);
-  ringGeo();
-  ringR.setAttribute('stroke-dasharray','0.01 9999');
-  ringO=new ResizeObserver(()=>{const P=ringGeo();if(ringDone)ringR.setAttribute('stroke-dasharray',ringPat(P))});ringO.observe($('box'));
-  const D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:900,t0=performance.now();
-  const step=now=>{
-    if(!ringR)return;
-    const P=ringGeo(),a=Math.min(1,(now-t0)/D),e=a<.5?4*a*a*a:1-Math.pow(-2*a+2,3)/2;
-    if(a>=1){ringDone=true;ringR.setAttribute('stroke-dasharray',ringPat(P));ringR.removeAttribute('stroke-dashoffset');return}
-    ringR.setAttribute('stroke-dasharray',ringPat(P));
-    ringR.setAttribute('stroke-dashoffset',-e*P);
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 // ---- photos: sirf picture, ek baar me 5, din me 10 (asli limit server par) ----
 let pics=[],adding=false;
 const PK='bf_photo:'+UID;
 const quota=()=>{const q=load(PK,null);return q&&q.until>Date.now()?q:{left:10,until:0}};
-const whenText=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-$('plus').onclick=()=>{const q=quota();if(q.left<1)return toast('Photo limit over. Try again after '+whenText(q.until)+'.');if(pics.length>=Math.min(5,q.left))return toast(q.left<5?'Only '+q.left+' photo(s) left today.':'You can send up to 5 photos at a time.');$('pick').click()};
-const loadImg=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
-function shrink(img,side,q){const k=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
-$('pick').onchange=async function(){const all=[...this.files];this.value='';const files=all.filter(f=>f.type.startsWith('image/'));
-  if(files.length<all.length)toast('Only photos can be sent, not videos or other files.');
-  const room=Math.min(5,quota().left)-pics.length;if(files.length>room)toast(room>0?'Only '+room+' more photo(s) can be added.':'No more photos can be added.');
-  adding=true;for(const f of files.slice(0,Math.max(0,room))){try{const img=await loadImg(f);let side=1280,q=.78,full=shrink(img,side,q);
-      while(full.length>175000&&side>500){if(q>.5)q-=.1;else side=Math.round(side*.85);full=shrink(img,side,q)}
-      pics.push({full,thumb:shrink(img,192,.6)});shots()}catch{toast('This photo could not be opened. Try a JPG or PNG.')}}
-  adding=false;size()};
 function shots(){$('shots')?.remove();if(pics.length){const d=document.createElement('div');d.id='shots';pics.forEach((p,i)=>{const w=document.createElement('div');w.innerHTML='<img alt="Photo"><button aria-label="Remove photo">✕</button>';w.firstChild.src=p.thumb;w.lastChild.onclick=()=>{pics.splice(i,1);shots()};d.append(w)});$('bar').insertBefore(d,box)}size()}
 const keepFull=(m,list)=>Object.defineProperty(m,'full',{value:list,writable:true,configurable:true,enumerable:false});
 
@@ -2533,7 +2518,7 @@ $('mic').onclick=e=>{e.stopPropagation();startVoice()};
 $('vx').onclick=cancelVoice;
 $('vstop').onclick=()=>stopVoice();
 $('vlang').onclick=()=>{vlang=LANGS[(LANGS.findIndex(l=>l[0]==vlang)+1)%LANGS.length][0];save('bf_vlang',vlang);$('vlang').textContent=LANGS.find(l=>l[0]==vlang)[1];toast('Speak in '+{'en-IN':'English','hi-IN':'हिंदी','bn-IN':'বাংলা'}[vlang]);try{V.rec.stop()}catch{}};
-['plus','mic','vx','vstop','vlang'].forEach(i=>$(i).onpointerdown=e=>e.preventDefault());
+['mic','vx','vstop','vlang'].forEach(i=>$(i).onpointerdown=e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
 
 // ---- PDF chat me hi dikhe ----
