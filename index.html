@@ -2125,11 +2125,18 @@ header#app-bar{display:flex;align-items:center;gap:4px;height:auto;flex:none;pad
 #list u:active{background:#ff5a5f33;color:#ff5a5f}.picking #list u{display:none}
 #viewer button{min-height:42px}
 #bar{background:linear-gradient(transparent,var(--bg) 40%);padding-top:14px}
+#top h1 small{display:block;font:500 12px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--a)}
+.bot{padding:2px 2px;background:none;border:0;border-radius:0}
+.bot .acts{background:none;border:0;padding:0;box-shadow:none;margin-left:-12px}
+.bot .dl{background:var(--s)}
+.bot .pdfpv{max-width:260px;height:230px;margin:10px 0 -4px;padding:0}
+.wv{display:inline-block;animation:wave .45s var(--e) backwards}
+@keyframes wave{from{opacity:0;transform:translateY(.6em)}60%{opacity:1;transform:translateY(-.15em)}}
 </style>
 </head><body>
 <div id="app">
 <header id="app-bar"><button id="back" aria-label="Back to website"></button>
-<div id="brand"><img id="logo" alt=""><div><b>SNLCians AI</b><small>Study assistant</small></div></div>
+<div id="brand"><img id="logo" alt=""><div><b>SNLCians</b><small>Study assistant</small></div></div>
 <button id="fresh" aria-label="New chat"></button><button id="theme" aria-label="Switch theme"></button><button id="menu" aria-label="Chat history"></button></header>
 <section id="ai"></section>
 <div id="bar"><div class="cap" id="box"><textarea id="in" rows="1" aria-label="Ask anything"></textarea><span id="ph">Ask anything</span><div id="live" aria-live="polite"></div><button id="send" aria-label="Send"></button><button id="vx" aria-label="Cancel voice typing"></button><button id="vlang" aria-label="Voice language"></button><canvas id="wave"></canvas><span id="vwait">Transcribing…</span><button id="vstop" aria-label="Stop voice typing"></button></div><button id="mic" aria-label="Voice typing"></button></div>
@@ -2241,8 +2248,9 @@ function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let g,y,fam='sans'
         label(d[1],x,yy-34,step-6);label(d[0],x,base+12,step-6)})}
     y+=H0};
   const brand=(big)=>{g.brand('FIGHT FOR SNLCIANS',big,800,y);y+=big*1.4;g.brand('A Student-Led Academic Initiative',26,400,y);y+=36;g.brand('Contact Us: 8637894005',24,400,y);y+=38};
-  page();g.image({w:512,h:512,d:jpg(LOGO)},W/2-115,y-30,230,230);y+=212;brand(62);rule('#e5a50a');y+=10;let head=true;
-  for(const raw of text.split('\n')){let m;
+  page();g.image({w:512,h:512,d:jpg(LOGO)},W/2-115,y-30,230,230);y+=212;brand(62);rule('#e5a50a');y+=10;let head=true,cols=1;
+  for(const line of text.replace(/<br\s*\/?>/gi,' ').split('\n')){let m;const raw=line.replace(/^\s+(?=::)/,'');
+    if(!/^\s*\|/.test(raw))head=true;
     if(m=raw.match(/^::theme\s+(\w+)/)){if(THEME[m[1]])[hc,fam]=THEME[m[1]];continue}
     if(m=raw.match(/^::(font|color|align)\s+(\w+)/)){if(m[1]=='font'&&F[m[2]])fam=m[2];else if(m[1]=='color'&&C[m[2]])ink=C[m[2]];else if(m[1]=='align')align=m[2];continue}
     if(m=raw.match(/^::box\s+([^|]*)\|(.*)/)){const ls=[...rich(m[1].trim(),26,CW-50,true,'#0a1a3f'),...rich(m[2].trim(),24,CW-50,false,ink)],bh=ls.length*36+28;room(bh+16);g.fillStyle='#f3f4f8';g.fillRect(M,y,CW,bh);g.fillStyle='#0a1a3f';g.fillRect(M,y,6,bh);ls.forEach((l,i)=>draw(l,i?24:26,M+28,y+16+i*36,CW-50));y+=bh+16;continue}
@@ -2251,11 +2259,11 @@ function pages(text){const W=1190,H=1684,M=90,CW=W-2*M,out=[];let g,y,fam='sans'
     if(m=raw.match(/^::chart\s+(bar|line|pie)\s+([^|]*)\|(.*)/)){const d=m[3].split(';').map(s=>{const i=s.lastIndexOf('=');return[s.slice(0,i).trim(),Math.max(0,parseFloat(s.slice(i+1))||0)]}).filter(a=>a[0]);if(d.length)chart(m[1],m[2].trim(),d.slice(0,12));continue}
     if(m=raw.match(/^(---|===)\s*(\w*)\s*$/)){rule(C[m[2]]||'#c9c9d1');continue}
     if(/^\s*\|.*\|\s*$/.test(raw)){if(/^[\s|:-]+$/.test(raw))continue;
-      const cells=raw.trim().slice(1,-1).split('|'),w=CW/cells.length,col=cells.map(c=>rich(c.trim(),22,w-20,head,head?'#fff':ink)),n=Math.max(...col.map(c=>c.length));
+      const cells=raw.trim().slice(1,-1).split('|');if(head)cols=cells.length;while(cells.length<cols)cells.push('');if(cells.length>cols)cells.splice(cols-1,cells.length,cells.slice(cols-1).join(' '));const w=CW/cols,col=cells.map(c=>rich(c.trim(),22,w-20,head,head?'#fff':ink)),n=Math.max(...col.map(c=>c.length));
       for(let i=0;i<n;){room(46);const k=Math.min(n-i,Math.max(1,Math.floor((H-M-y-16)/30)));
         col.forEach((c,x)=>{if(head){g.fillStyle='#0a1a3f';g.fillRect(M+x*w,y,w,k*30+16)}g.strokeStyle='#bbb';g.strokeRect(M+x*w,y,w,k*30+16);c.slice(i,i+k).forEach((l,j)=>draw(l,22,M+x*w+10,y+10+j*30,w-20))});y+=k*30+16;i+=k}
       head=false;continue}
-    head=true;
+    if(raw.startsWith('::'))continue;
     if(m=raw.match(/^\s*[*_]*Caption\s*:[*_]*\s*(.*)/i)){for(const l of rich(m[1],21,CW,false,C.gray,true)){room(32);draw(l,21,M,y,CW,'center');y+=32}y+=12;continue}
     const h=raw.match(/^(#{1,6})\s+(.*)/),q=/^>\s?/.test(raw),z=h?(h[1].length==1?42:32):25,t=(h?h[2]:raw.replace(/^\s*[-*]\s+/,'• ').replace(/^>\s?/,''));
     if(!t.trim()){y+=18;continue}
@@ -2285,10 +2293,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!
 const fixFile=s=>s.replace(/```[ \t]*[a-z]*\s*\n\s*file:[ \t]*/gi,'```file:');
 const md=s=>fixFile(s).split('```').map((p,i)=>{if(!(i%2))return prose(p);const file=p.match(/^file:([^\n]+)\n/);if(file)return fileCard(file[1],p.slice(file[0].length).replace(/\n$/,''));const lang=p.match(/^\w*/)[0],c=p.replace(/^\w*\n/,'').replace(/\n$/,'');return lang=='chart'&&chart(c)||codebox(lang,c)}).join('');
 // jawab poora hone ke baad hi PDF banta hai
-const isDoc=(t,q)=>t.length>700||t.length>150&&/\bpdf\b|\bnotes\b|\d+\s*marks?/i.test(q);
+const isDoc=(t,q)=>t.length>200||/\bpdf\b|\bnotes\b|\d+\s*marks?/i.test(q);
 const cleanDoc=t=>t.replace(/^[ \t]*```.*$/gm,'').replace(/^[ \t]*file:.*$/gm,'').replace(/\[([^\]]+)\]\((https?:[^\s)]+)\)/g,'$1 ($2)').trim();
 const pdfName=(t,q)=>((t.match(/^#{1,3}\s+(.*)/m)?.[1]||q).replace(/\{\w+:([^}]*)\}/g,'$1').replace(/[^\p{L}\p{M}\p{N} _-]+/gu,'').trim().slice(0,50).trim()||'Answer')+'.pdf';
-const body=m=>md(studio(m.t))+(m.pdf?fileCard(m.pdf,m.t):'');
+const body=m=>m.pdf?fileCard(m.pdf,m.t):md(studio(m.t));
+// chhota jawab: har shabd wave ki tarah aata hai
+function wave_(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);let i=0;
+  for(const n of list){const f=document.createDocumentFragment();for(const p of n.data.split(/(\s+)/)){if(!p.trim()){f.append(p);continue}const s=document.createElement('span');s.className='wv';s.style.animationDelay=Math.min(i++*35,1200)+'ms';s.textContent=p;f.append(s)}n.replaceWith(f)}}
 const persist=()=>save(CK,[...chats].sort((a,b)=>!!b.pin-!!a.pin).slice(0,30));
 const rise=(el,y)=>el.animate([{opacity:0,transform:`translateY(${y}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
 const down=()=>ai.scrollTop=ai.scrollHeight;
@@ -2335,7 +2346,7 @@ send.onclick=()=>{if(V)return stopVoice(true);if(ctl)return ctl.abort();if(addin
   const quick=!f&&!list.length&&canned(x);
   const m={r:'user',t,...(quick&&{k:1}),...((f||list.length)&&{x,f}),...(list.length&&{img:list.map(p=>p.thumb)})};if(list.length)keepFull(m,list.map(p=>p.full));
   pics=[];shots();clip('');cur.m.push(m);inp.value='';const from=box.getBoundingClientRect().top,el=bubble(m);size();down();rise(el,Math.max(20,from-el.getBoundingClientRect().top));
-  if(quick){const a={r:'model',t:quick,k:1};cur.m.push(a);persist();rise(bubble(a),14);size();down();return}reply()};
+  if(quick){const a={r:'model',t:quick,k:1};cur.m.push(a);persist();const d=bubble(a);wave_(d);rise(d,14);size();down();return}reply()};
 
 // ---- ready-made jawab: phone par hi, bina internet aur bina AI ----
 const INSTA='[Fight For SNLCians Instagram](https://www.instagram.com/fightforsnlcians)';
@@ -2413,9 +2424,9 @@ ctl=new AbortController();size();
 const chat=cur,sig=ctl.signal,m={r:'model',t:''},el=document.createElement('div');el.className='bot';el.innerHTML='<div class="trace"><i class="dots"></i><span class="think"></span><small></small></div><div></div>';ai.append(el);rise(el,14);down();
 let shown=0,done=false;const start=Date.now();thought='';
 const q=chat.m[chat.m.length-1].t,head=el.firstChild,out=el.lastChild;
-let finish='',sawDone=false,slow=false;const kill=setTimeout(()=>{slow=true;ctl?.abort()},40000);
-const tick=()=>{const big=isBig(q,m.t);head.style.display=cfg.key&&!big&&m.t?'none':'';head.children[1].textContent=!cfg.key&&m.t?say(q,'Writing your answer…','जवाब लिख रहा हूँ…','Jawab likh raha hoon…'):stage(q,cfg.key?m.t:'');head.children[2].textContent=big||!cfg.key?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
-const type=new Promise(res=>{(function step(){const ready=Date.now()-start>900;if(!cfg.key){if(m.t.length!=shown){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown=m.t.length;out.innerHTML=md(studio(m.t));if(near)down()}if(sig.aborted||done)res();else setTimeout(step,80);return}if(ready&&shown<m.t.length){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown+=Math.ceil((m.t.length-shown)/20);out.innerHTML=md(m.t.slice(0,shown));if(near)down()}if(sig.aborted||done&&ready&&shown>=m.t.length)res();else requestAnimationFrame(step)})()});
+let finish='',sawDone=false,slow=false,kill;const watch=ms=>{clearTimeout(kill);kill=setTimeout(()=>{slow=true;ctl?.abort()},ms)};watch(40000);
+const tick=()=>{const big=isBig(q,m.t);head.style.display=cfg.key&&!big&&m.t?'none':'';head.children[1].textContent=!cfg.key&&m.t?say(q,'Preparing your answer…','जवाब तैयार कर रहा हूँ…','Jawab taiyaar kar raha hoon…'):stage(q,cfg.key?m.t:'');head.children[2].textContent=big||!cfg.key?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
+const type=new Promise(res=>{(function step(){const ready=Date.now()-start>900;if(!cfg.key){if(sig.aborted||done)res();else setTimeout(step,50);return}if(ready&&shown<m.t.length){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown+=Math.ceil((m.t.length-shown)/20);out.innerHTML=md(m.t.slice(0,shown));if(near)down()}if(sig.aborted||done&&ready&&shown>=m.t.length)res();else requestAnimationFrame(step)})()});
 try{
 if(cfg.key&&!cfg.model)m.t='First, choose a model with **Change model** in the 3 dots above.';
 else{const[url,h,body]=request(chat.m.filter(x=>x.t&&!x.fail&&!x.k));
@@ -2425,18 +2436,18 @@ if(r.headers.has('x-photos-left'))save(PK,{left:+r.headers.get('x-photos-left'),
 if(!r.ok){const j=await r.json().catch(()=>null);throw Error(j?.error?.message||'HTTP '+r.status)}
 const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
 const feed=l=>{if(!l.startsWith('data:'))return;const d=l.slice(5).trim();if(d=='[DONE]'){sawDone=true;return}if(!d)return;const j=JSON.parse(d);finish=j.choices?.[0]?.finish_reason||finish;m.t+=piece(j)};
-for(;;){const{value,done:end}=await rd.read();clearTimeout(kill);if(end)break;buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();lines.forEach(feed)}
+for(;;){const{value,done:end}=await rd.read();if(end)break;watch(25000);buf+=dec.decode(value,{stream:true});const lines=buf.split('\n');buf=lines.pop();lines.forEach(feed)}
 feed(buf)}
 }catch(e){if(e.name!='AbortError')m.t+='\n⚠️ '+(e.message=='Failed to fetch'?'Couldn\'t connect. Check your internet and Base URL. Some providers block direct calls from the browser.':e.message)}
 done=true;clearTimeout(kill);await type;clearInterval(timer);
-if(sig.aborted)m.t=(cfg.key?m.t.slice(0,shown):m.t)||(slow?'The AI server is very busy right now. Please tap retry.':'Stopped.');
+if(sig.aborted)m.t=(cfg.key?m.t.slice(0,shown):'')||(slow?'The AI server is very busy right now. Please tap retry.':'Stopped.');
 ctl=null;if(isBig(q,m.t)&&cfg.key)m.w={q:q.slice(0,200),s:steps(q,m.t),sec:Math.max(1,Math.round((Date.now()-start)/1000))};if(!cfg.key){
-const complete=!sig.aborted&&(finish=='stop'||(!finish&&sawDone));
+const complete=!sig.aborted&&(finish=='stop'||finish=='length'||(!finish&&sawDone));
 if(sig.aborted)m.fail=true;
 else if(!complete||!m.t.trim()){m.fail=true;const why=m.t.match(/⚠️.*$/)?.[0];m.t=m.t.replace(/\n?⚠️.*$/,'');m.t=why||say(q,'The answer did not finish, so no PDF was made. Tap retry.','जवाब पूरा नहीं आया, इसलिए PDF नहीं बनाया। Retry दबाएँ।','Jawab poora nahi aaya, isliye PDF nahi banaya. Retry dabayein.')}
-else if(isDoc(m.t,q)){m.t=cleanDoc(m.t);m.pdf=pdfName(m.t,q);m.sec=Math.max(1,Math.round((Date.now()-start)/1000))}
+else if(isDoc(m.t,q)){m.t=cleanDoc(m.t)+(finish=='length'?'\n\n> Answer was cut short. Ask for the remaining part.':'');m.pdf=pdfName(m.t,q);m.sec=Math.max(1,Math.round((Date.now()-start)/1000))}
 }
-chat.m.push(m);persist();if(el.isConnected){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;el.innerHTML=body(m);if(m.w)el.prepend(trace(m));el.append(actions(m));preview(el);if(near)down()}size()}
+chat.m.push(m);persist();if(el.isConnected){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;el.innerHTML=body(m);if(m.w)el.prepend(trace(m));el.append(actions(m));if(!m.pdf&&!m.fail)wave_(el);preview(el);if(near)down()}size()}
 
 document.addEventListener('click',e=>{if(e.target.closest('button'))navigator.vibrate?.(8)});
 $('back').onclick=()=>{stopVoice();parent.history.back()};
@@ -2461,7 +2472,7 @@ function act(kind){const set=[...picked].filter(c=>!(ctl&&c==cur));if(!set.lengt
   else{const on=!set.every(c=>c[kind]);set.forEach(c=>c[kind]=on)}
   if(kind=='bin'&&set.includes(cur)){cur=null;render()}persist();pick(false)}
 function top_(){const t=$('top');t.innerHTML='';
-  if(!picking){t.innerHTML='<h1>Fight For SNLCians AI</h1>';return}
+  if(!picking){t.innerHTML='<h1>Fight For SNLCians<small>Study assistant</small></h1>';return}
   const n=document.createElement('b');n.textContent=picked.size+' selected';t.append(btn('x','Close',()=>pick(false)),n,btn('pin','Pin',()=>act('pin')),btn('arc','Archive',()=>act('arc')),btn('bin','Delete',()=>act('bin'),'red'));
   [...t.querySelectorAll('button')].slice(1).forEach(b=>b.disabled=!picked.size)}
 function drawList(quiet){unhold();$('drawer').classList.toggle('picking',picking);top_();
@@ -2575,7 +2586,11 @@ async function drawPdf(text,into,max,px){const lib=await pdfjs(),doc=await lib.g
   doc.destroy()}
 function openPdf(name,text){inp.blur();const d=document.createElement('dialog');d.id='viewer';d.innerHTML='<div><b></b><button aria-label="Close">✕</button></div><div class="pages"></div>';d.querySelector('b').textContent=name;d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();
   drawPdf(text,d.lastChild,30,900).catch(()=>{d.lastChild.textContent='Preview could not load. Use Download.'})}
-function preview(el){el.querySelectorAll('.dl').forEach(card=>{const b=card.querySelector('[data-dl]'),name=b.dataset.dl;if(!/\.pdf$/i.test(name)||card.querySelector('.view'))return;const v=document.createElement('button');v.className='view';v.textContent='View';v.onclick=e=>{e.stopPropagation();openPdf(name,card.querySelector('pre').textContent)};card.insertBefore(v,b)})}
+function preview(el){el.querySelectorAll('.dl').forEach(card=>{const b=card.querySelector('[data-dl]'),name=b.dataset.dl;if(!/\.pdf$/i.test(name)||card.querySelector('.view'))return;const v=document.createElement('button');v.className='view';v.textContent='View';v.onclick=e=>{e.stopPropagation();openPdf(name,card.querySelector('pre').textContent)};card.insertBefore(v,b);
+  const text=card.querySelector('pre').textContent,th=document.createElement('button');th.className='pdfpv';th.setAttribute('aria-label','Open PDF');th.onclick=v.onclick;card.before(th);
+  drawPdf(text,th,1,520).then(down).catch(()=>th.remove());
+  const file=()=>new File([pdfBlob(text)],name,{type:'application/pdf'});
+  if(navigator.canShare?.({files:[new File([''],'a.pdf',{type:'application/pdf'})]})){const s=document.createElement('button');s.className='view';s.textContent='Share';s.onclick=e=>{e.stopPropagation();navigator.share({files:[file()]}).catch(()=>{})};card.insertBefore(s,b)}})}
 
 $('logo').src=LOGO;
 size();render();
@@ -2598,7 +2613,7 @@ document.getElementById('ask-bar').onclick=function(){
   if(!frame){
     frame=document.createElement('iframe');
     frame.title='AI chat';
-    frame.allow='clipboard-write; microphone';
+    frame.allow='clipboard-write; microphone; web-share';
     frame.srcdoc=document.getElementById('ask-src').textContent.split('<\\/script').join('<\/script');
     box.appendChild(frame);
   }
