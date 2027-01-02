@@ -2313,14 +2313,16 @@ const body=m=>m.pdf?fileCard(m.pdf,m.t):md(studio(m.t));
 // chhota jawab: har shabd wave ki tarah aata hai
 function wave_(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);let i=0;
   for(const n of list){const f=document.createDocumentFragment();for(const p of n.data.split(/(\s+)/)){if(!p.trim()){f.append(p);continue}const s=document.createElement('span');s.className='wv';s.style.animationDelay=Math.min(i++*35,1200)+'ms';s.textContent=p;f.append(s)}n.replaceWith(f)}}
-const persist=()=>save(CK,[...chats].sort((a,b)=>!!b.pin-!!a.pin).slice(0,30));
+const LAST=CK+':last';
+const remember=()=>{if(cur&&!cur.id)cur.id=Date.now();save(LAST,cur&&chats.includes(cur)?cur.id:0)};
+const persist=()=>{remember();save(CK,[...chats].sort((a,b)=>!!b.pin-!!a.pin).slice(0,30))};
 const rise=(el,y)=>el.animate([{opacity:0,transform:`translateY(${y}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
 const down=()=>ai.scrollTop=ai.scrollHeight;
 function bubble(m){const d=document.createElement('div');d.className=m.r=='user'?'me':'bot';if(m.r=='user'){const f=m.f||(!m.img&&m.t.length>800?m.t:''),text=m.img?m.x:m.t;
   if(f||m.img){d.classList.add('has-file');if(m.img){const g=document.createElement('div');g.className='pics';m.img.forEach(src=>{const i=document.createElement('img');i.src=src;i.alt='Photo';g.append(i)});d.append(g)}if(f)d.append(card(f));const t=m.img?(m.f?m.x:text):m.x;if(t){const x=document.createElement('div');x.className='tx';x.textContent=t;d.append(x)}}else d.textContent=m.t;
   d.onclick=()=>{const i=cur.m.indexOf(m);if(ctl||V||i<0||!ask('Edit this message?',cur.m.length-i>2))return;inp.value=f||m.img?m.x||'':m.t;clip(f);pics=m.full?m.full.map((full,k)=>({full,thumb:m.img[k]})):[];shots();cur.m.splice(i);render();size();inp.focus()}}
   else{d.innerHTML=body(m);if(m.w?.q)d.prepend(trace(m));d.append(actions(m));preview(d)}ai.append(d);return d}
-function render(){hush();ai.innerHTML='';if(V)cancelVoice();if(cur&&cur.m.length){cur.m.forEach(bubble);down();return}welcome()}
+function render(){remember();hush();ai.innerHTML='';if(V)cancelVoice();if(cur&&cur.m.length){cur.m.forEach(bubble);down();return}welcome()}
 const TRY=[['Explain Article 21','Constitution, with key cases','Explain Article 21 of the Constitution with important cases.'],['Doctrine of frustration','10 mark exam answer','Write a 10 marks answer on the doctrine of frustration.'],['Theft vs extortion','Difference in a table','Difference between theft and extortion in a table.'],['Answer writing tips','Score better in exams','Give me tips to write a good law exam answer.']];
 function welcome(){const h=new Date().getHours(),n=String(parent.PROF?.name||'').trim().split(/\s+/)[0];
   ai.innerHTML=`<div class="hello"><h2>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${n?', <span>'+esc(n)+'</span>':''}</h2><p>What would you like to study today?</p></div>`;
@@ -2444,6 +2446,7 @@ function viewText(t){inp.blur();const d=document.createElement('dialog');d.id='v
 function clip(t){pasted=t;$('clip')?.remove();if(t){const c=card(t),x=document.createElement('span');c.id='clip';x.textContent=' ✕';x.onclick=e=>{e.stopPropagation();clip('');size()};c.firstChild.after(x);$('bar').insertBefore(c,box)}}
 inp.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(t.length>800||t.split('\n').length>15){e.preventDefault();clip(pasted?pasted+'\n'+t:t);size()}});
 async function reply(){
+persist();
 ctl=new AbortController();size();
 const chat=cur,sig=ctl.signal,m={r:'model',t:''},el=document.createElement('div');el.className='bot';el.innerHTML='<div class="trace"><i class="dots"></i><span class="think"></span><small></small></div><div></div>';ai.append(el);rise(el,14);down();
 let shown=0,done=false;const start=Date.now();thought='';
@@ -2510,7 +2513,7 @@ function row(c){const b=document.createElement('button');b.c=c;b.innerHTML='<i><
   let T,held=false,y=0;const stop=()=>clearTimeout(T);
   b.onpointerdown=e=>{held=false;if(e.target.closest('u'))return;y=e.clientY;T=setTimeout(()=>{held=true;navigator.vibrate?.(30);if(!picking){picking=true;picked.clear()}picked.add(c);drawList(true)},450)};
   b.onpointermove=e=>{if(Math.abs(e.clientY-y)>8)stop()};b.onpointerup=b.onpointercancel=b.onpointerleave=stop;
-  b.onclick=e=>{if(held)return;if(e.target.closest('u')){if(ctl&&c==cur)return;if(!confirm('Delete this chat?'))return;chats=chats.filter(x=>x!=c);persist();if(c==cur){cur=null;render()}return drawList()}if(picking){picked.has(c)?picked.delete(c):picked.add(c);return drawList(true)}if(ctl)return;setInc(false);cur=c;document.body.classList.remove('draw');render()};return b}
+  b.onclick=e=>{if(held)return;if(e.target.closest('u')){if(ctl&&c==cur)return;if(!confirm('Delete this chat?'))return;chats=chats.filter(x=>x!=c);persist();if(c==cur){cur=null;render()}return drawList()}if(picking){picked.has(c)?picked.delete(c):picked.add(c);return drawList(true)}if(ctl)return;setInc(false);cur=c;persist();document.body.classList.remove('draw');render()};return b}
 function filter(){if($('hold'))return unhold();const h=document.createElement('div');h.id='hold';h.className='pop';h.style.top=$('sub').getBoundingClientRect().bottom+'px';
   [['menu','All'],['pin','Pinned'],['arc','Archived'],['tick','Select']].forEach(([i,n])=>{const x=document.createElement('button');x.innerHTML=mIcon(i)+n;if(n==view)x.className='sel';x.onclick=e=>{e.stopPropagation();if(h.busy)return;if(n=='Select')return pick(true);const go=()=>{view=n;drawList()};if(n!='All')return go();h.busy=true;x.classList.add('tap');setTimeout(()=>h.isConnected&&go(),420)};h.append(x)});document.body.append(h)}
 $('drawer').addEventListener('click',unhold);
@@ -2629,6 +2632,7 @@ function preview(el){el.querySelectorAll('.dl').forEach(card=>{const dl=card.que
   setTimeout(()=>{try{small.textContent='PDF · '+sizeText(get().size)}catch{}})})}
 
 $('logo').src=LOGO;
+const last=load(LAST,0);cur=(last&&chats.find(c=>c.id==last))||null;
 size();render();
 let barH=0;
 new ResizeObserver(()=>{const h=$('bar').offsetHeight,near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<barH+80;barH=h;ai.style.paddingBottom=h+20+'px';if(near)down()}).observe($('bar'));
