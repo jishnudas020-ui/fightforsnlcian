@@ -2304,7 +2304,7 @@ const fixFile=s=>s.replace(/```[ \t]*[a-z]*\s*\n\s*file:[ \t]*/gi,'```file:');
 const md=s=>fixFile(s).split('```').map((p,i)=>{if(!(i%2))return prose(p);const file=p.match(/^file:([^\n]+)\n/);if(file)return fileCard(file[1],p.slice(file[0].length).replace(/\n$/,''));const lang=p.match(/^\w*/)[0],c=p.replace(/^\w*\n/,'').replace(/\n$/,'');return lang=='chart'&&chart(c)||codebox(lang,c)}).join('');
 // jawab poora hone ke baad hi PDF banta hai
 // hello / how are you / thanks jaisi baaton ka PDF nahi banta
-const TALK=new Set('hello helo hellow hi hii hiii hey heyy yo how are r you u ur today doing is it going whats what up sup good gud morning evening night afternoon day thanks thank thankyou so much very ok okay k bye fine nice great cool am i im me my too and the a an for of that this one really was useful friend bro bhai sir madam mam dear dada didi there ai who your name kaise kaisa kaisi ho hai hain kya haal aap tum theek thik accha acha namaste shukriya dhanyavad kemon acho achen bhalo नमस्ते हेलो हाय कैसे कैसा हो हैं है आप तुम क्या हाल ठीक धन्यवाद शुक्रिया হ্যালো কেমন আছো আছেন তুমি আপনি ধন্যবাদ ভালো'.split(' '));
+const TALK=new Set('oh ooh wow thats awesome super got it hmm hmmm yes no yeah hello helo hellow hi hii hiii hey heyy yo how are r you u ur today doing is it going whats what up sup good gud morning evening night afternoon day thanks thank thankyou so much very ok okay k bye fine nice great cool am i im me my too and the a an for of that this one really was useful friend bro bhai sir madam mam dear dada didi there ai who your name kaise kaisa kaisi ho hai hain kya haal aap tum theek thik accha acha namaste shukriya dhanyavad kemon acho achen bhalo नमस्ते हेलो हाय कैसे कैसा हो हैं है आप तुम क्या हाल ठीक धन्यवाद शुक्रिया হ্যালো কেমন আছো আছেন তুমি আপনি ধন্যবাদ ভালো'.split(' '));
 const chatty=q=>q.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,'').split(/\s+/).every(w=>!w||TALK.has(w));
 const isDoc=(t,q)=>/\bpdf\b|\bnotes\b|\d+\s*marks?/i.test(q)||!chatty(q)&&t.length>250&&(/^#{1,3}\s/m.test(t)||t.length>600);
 const cleanDoc=t=>t.replace(/^[ \t]*```.*$/gm,'').replace(/^[ \t]*file:.*$/gm,'').replace(/\[([^\]]+)\]\((https?:[^\s)]+)\)/g,'$1 ($2)').trim();
@@ -2356,7 +2356,7 @@ send.onpointerdown=e=>e.preventDefault();
 send.onclick=()=>{if(V)return stopVoice(true);if(ctl)return ctl.abort();if(adding)return toast('Photo is still loading…');
   const x=inp.value.trim(),f=pasted,list=pics,t=[x,f].filter(Boolean).join('\n\n')||(list.length?'Explain and answer what is in this photo.':'');if(!t)return;
   if(!cur||!cur.m.length){if(!cur){cur={t:(x||f||'Photo question').slice(0,32),m:[]};if(!incog)chats.unshift(cur)}ai.innerHTML=''}
-  const quick=!f&&!list.length&&(clockReply(x)||canned(x));
+  const quick=!f&&!list.length&&(clockReply(x)||canned(x)||talkReply(x));
   const m={r:'user',t,...(quick&&{k:1}),...((f||list.length)&&{x,f}),...(list.length&&{img:list.map(p=>p.thumb)})};if(list.length)keepFull(m,list.map(p=>p.full));
   pics=[];shots();clip('');cur.m.push(m);inp.value='';const from=box.getBoundingClientRect().top,el=bubble(m);size();down();rise(el,Math.max(20,from-el.getBoundingClientRect().top));
   if(quick){const a={r:'model',t:quick,k:1};cur.m.push(a);persist();const d=bubble(a);wave_(d);rise(d,14);size();down();return}reply()};
@@ -2395,6 +2395,12 @@ function clockReply(text){const w=text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\
   if(!w.length||!w.every(x=>CLOCK.has(x))||!w.some(x=>/^(time|date|day|baje|tarikh|taarikh|samay|din|टाइम|समय|तारीख|दिन|बजे)$/.test(x)))return'';
   const n=new Date(),t=n.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),d=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   return /[\u0900-\u097F]/.test(text)?`अभी ${t} हुए हैं, ${d}।`:`It is ${t}, ${d}.`}
+function talkReply(text){const q=text.trim(),hi=/[\u0900-\u097F]/.test(q),w=q.toLowerCase();
+  // 797ff, 57gfdt677, sdfgh jaisa text. 31A, 2nd, 302IPC, BNSS theek hain
+  const junk=!/\s/.test(w)&&((/^[^\p{L}\p{N}]+$/u.test(w)||/^\d{5,}$/.test(w))||/^[a-z0-9]+$/.test(w)&&(/\d/.test(w)&&/[a-z]/.test(w)&&!/^\d+(st|nd|rd|th|[a-z]|ipc|crpc|cpc|bns|bnss|bsa|marks?|m)?$|^(article|art|section|sec|s|a)\d+[a-z]?$/.test(w)||w.length>4&&!/[aeiouy\d]/.test(w)));
+  if(junk)return hi?'मैं समझ नहीं पाया। आप क्या पूछना चाहते हैं? अपना सवाल थोड़ा साफ़ लिखिए।':'I did not understand that. What would you like to ask? Please type your question.';
+  if(!chatty(q))return'';
+  return hi?'जी, बताइए। पढ़ाई का अगला सवाल क्या है?':/how (are|r) (you|u)/i.test(q)?'I am doing well, thank you. What would you like to study?':'Glad to hear that. Ask me your next study question whenever you are ready.'}
 function canned(text){
   if(text.length>80)return'';
   let q=text.toLowerCase().replace(/[!?.,।'’"]+/g,' ').replace(/\s+/g,' ').trim();
@@ -2443,7 +2449,7 @@ const chat=cur,sig=ctl.signal,m={r:'model',t:''},el=document.createElement('div'
 let shown=0,done=false;const start=Date.now();thought='';
 const q=chat.m[chat.m.length-1].t,head=el.firstChild,out=el.lastChild;
 let finish='',sawDone=false,slow=false,kill;const watch=ms=>{clearTimeout(kill);kill=setTimeout(()=>{slow=true;ctl?.abort()},ms)};watch(40000);
-const tick=()=>{const big=isBig(q,m.t);head.style.display=cfg.key&&!big&&m.t?'none':'';head.children[1].textContent=!cfg.key&&m.t?say(q,'Preparing your answer…','जवाब तैयार कर रहा हूँ…','Jawab taiyaar kar raha hoon…')+' '+m.t.trim().split(/\s+/).length+say(q,' words',' शब्द',' words'):stage(q,cfg.key?m.t:'');head.children[2].textContent=big||!cfg.key?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
+const tick=()=>{const big=isBig(q,m.t);head.style.display=cfg.key&&!big&&m.t?'none':'';head.children[1].textContent=!cfg.key&&m.t?say(q,'Thinking…','सोच रहा हूँ…','Soch raha hoon…'):stage(q,cfg.key?m.t:'');head.children[2].textContent=cfg.key&&big?Math.floor((Date.now()-start)/1000)+'s':''};tick();const timer=setInterval(tick,200);
 const type=new Promise(res=>{(function step(){const ready=Date.now()-start>900;if(!cfg.key){if(sig.aborted||done)res();else setTimeout(step,50);return}if(ready&&shown<m.t.length){const near=ai.scrollHeight-ai.scrollTop-ai.clientHeight<90;shown+=Math.ceil((m.t.length-shown)/20);out.innerHTML=md(m.t.slice(0,shown));if(near)down()}if(sig.aborted||done&&ready&&shown>=m.t.length)res();else requestAnimationFrame(step)})()});
 try{
 if(cfg.key&&!cfg.model)m.t='First, choose a model with **Change model** in the 3 dots above.';
