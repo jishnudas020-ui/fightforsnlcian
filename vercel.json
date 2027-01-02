@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp?r=mcp" },
+    { "source": "/oauth/:step", "destination": "/api/mcp?r=:step" },
+    { "source": "/.well-known/oauth-protected-resource", "destination": "/api/mcp?r=resource" },
+    { "source": "/.well-known/oauth-protected-resource/mcp", "destination": "/api/mcp?r=resource" },
+    { "source": "/.well-known/oauth-authorization-server", "destination": "/api/mcp?r=server" }
+  ]
+}
